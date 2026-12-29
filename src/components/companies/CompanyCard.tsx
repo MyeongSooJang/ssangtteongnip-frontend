@@ -20,7 +20,7 @@ export default function CompanyCard({ company }: CompanyCardProps) {
         <h2 className="truncate text-base font-semibold text-ink-900 group-hover:text-brand-600">
           {company.name}
         </h2>
-        <span className="inline-block rounded-full bg-surface px-2.5 py-0.5 text-xs font-medium text-ink-600">
+        <span className="line-clamp-2 w-fit max-w-full break-words rounded-xl bg-surface px-2.5 py-0.5 text-xs font-medium text-ink-600">
           {company.industry || '업종 미등록'}
         </span>
       </div>

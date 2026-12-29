@@ -24,6 +24,7 @@ const useCompanyReviews = vi.fn()
 vi.mock('@/hooks/useCompanies', () => ({
   useCompany: (...args: unknown[]) => useCompany(...args),
   useCompanyReviews: (...args: unknown[]) => useCompanyReviews(...args),
+  useUpdateCompanyIndustry: () => ({ mutate: vi.fn(), isPending: false, isError: false, reset: vi.fn() }),
 }))
 
 const renderPage = () =>
