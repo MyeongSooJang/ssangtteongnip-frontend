@@ -24,7 +24,7 @@ export default function IndustryEditor({ companyId, industry }: { companyId: num
   if (draft === null) {
     return (
       <span className="inline-flex min-w-0 items-center gap-1">
-        <span className="rounded-full bg-surface px-2.5 py-0.5 text-xs font-medium text-ink-600">
+        <span className="min-w-0 break-words rounded-xl bg-surface px-2.5 py-0.5 text-xs font-medium text-ink-600">
           {industry || '업종 미등록'}
         </span>
         <button

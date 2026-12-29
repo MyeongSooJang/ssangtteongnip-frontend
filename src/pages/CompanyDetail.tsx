@@ -32,9 +32,9 @@ export default function CompanyDetail() {
       </Link>
 
       <header className="flex flex-col gap-6 rounded-2xl border border-line bg-white p-6 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-center gap-4">
+        <div className="flex min-w-0 flex-1 items-center gap-4">
           <CompanyAvatar name={company.name} className="h-16 w-16 text-2xl" />
-          <div className="min-w-0 space-y-1.5">
+          <div className="min-w-0 flex-1 space-y-1.5">
             <h1 className="truncate text-2xl font-bold text-ink-900">{company.name}</h1>
             <div className="flex flex-wrap items-center gap-3">
               <IndustryEditor key={companyId} companyId={companyId} industry={company.industry} />
