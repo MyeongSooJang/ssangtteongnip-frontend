@@ -21,10 +21,16 @@ export async function resolveCompanyId(selection: CompanySelection): Promise<num
   }
 }
 
+// 백엔드가 같은 회사로 판단해 409를 내는 규칙과 같아야 한다(법인 형태, 공백, 대소문자, 전각·반각 무시).
+function toNameKey(name: string): string {
+  return name.normalize('NFKC').toLowerCase().replace(/\(주\)|주식회사|\s/g, '') || name
+}
+
 async function findRegisteredCompanyId(name: string): Promise<number | null> {
+  const key = toNameKey(name)
   const candidates = await getCompanyCandidates(name).catch(() => [])
-  const candidate = candidates.find(c => c.name === name && c.companyId !== null)
+  const candidate = candidates.find(c => toNameKey(c.name) === key && c.companyId !== null)
   if (candidate) return candidate.companyId
   const companies = await getCompanies()
-  return companies.find(c => c.name === name)?.id ?? null
+  return companies.find(c => toNameKey(c.name) === key)?.id ?? null
 }

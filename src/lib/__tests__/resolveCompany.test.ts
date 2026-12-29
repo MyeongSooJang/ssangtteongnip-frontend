@@ -45,6 +45,14 @@ describe('resolveCompanyId', () => {
     expect(await resolveCompanyId({ name: '내가만든회사', companyId: null })).toBe(5)
   })
 
+  it('409면 법인 표기와 공백만 다른 등록 회사의 id로 이어 간다', async () => {
+    vi.mocked(createCompany).mockRejectedValue(conflict())
+    vi.mocked(getCompanyCandidates).mockResolvedValue([])
+    vi.mocked(getCompanies).mockResolvedValue([{ id: 9, name: '(주)아크로 퓨쳐' }] as never)
+
+    expect(await resolveCompanyId({ name: '아크로퓨쳐', companyId: null })).toBe(9)
+  })
+
   it('409 외의 오류는 그대로 던진다', async () => {
     vi.mocked(createCompany).mockRejectedValue(new Error('boom'))
 
