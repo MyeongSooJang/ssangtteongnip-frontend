@@ -2,6 +2,7 @@ import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft, ExternalLink } from 'lucide-react'
 import { useCompany, useCompanyReviews } from '@/hooks/useCompanies'
 import CompanyAvatar from '@/components/companies/CompanyAvatar'
+import IndustryEditor from '@/components/companies/IndustryEditor'
 import ReviewCard from '@/components/companies/ReviewCard'
 import RatingStars from '@/components/reviews/RatingStars'
 
@@ -36,9 +37,7 @@ export default function CompanyDetail() {
           <div className="min-w-0 space-y-1.5">
             <h1 className="truncate text-2xl font-bold text-ink-900">{company.name}</h1>
             <div className="flex flex-wrap items-center gap-3">
-              <span className="rounded-full bg-surface px-2.5 py-0.5 text-xs font-medium text-ink-600">
-                {company.industry || '업종 미등록'}
-              </span>
+              <IndustryEditor key={companyId} companyId={companyId} industry={company.industry} />
               {company.website && (
                 <a
                   href={company.website}

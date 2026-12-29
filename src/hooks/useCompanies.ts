@@ -1,5 +1,5 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
-import { getCompanies, getCompany, getCompanyReviews, createCompany, getCompanyCandidates } from '@/api/companies'
+import { getCompanies, getCompany, getCompanyReviews, createCompany, getCompanyCandidates, updateCompanyIndustry } from '@/api/companies'
 import type { CreateCompanyRequest } from '@/api/types'
 
 export const useCompanies = () =>
@@ -21,6 +21,19 @@ export const useCompanyCandidates = (keyword: string) =>
     retry: false,
     staleTime: 60_000,
   })
+
+// 지원 건 응답에도 회사 정보가 들어 있어 함께 다시 불러온다.
+export const useUpdateCompanyIndustry = (id: number) => {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: (industry: string) => updateCompanyIndustry(id, industry),
+    onSuccess: () =>
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey: ['companies'] }),
+        queryClient.invalidateQueries({ queryKey: ['applications'] }),
+      ]),
+  })
+}
 
 export const useCreateCompany = () => {
   const queryClient = useQueryClient()
