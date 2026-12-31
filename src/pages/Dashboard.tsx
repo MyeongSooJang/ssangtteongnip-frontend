@@ -4,7 +4,7 @@ import { usePlans } from '@/hooks/usePlans'
 import { toDateKey } from '@/lib/studyLog'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import RecentApplications from '@/components/dashboard/RecentApplications'
-import JobSitePassRate from '@/components/dashboard/JobSitePassRate'
+import DocumentPassRate from '@/components/dashboard/DocumentPassRate'
 import JobSiteViewRate from '@/components/dashboard/JobSiteViewRate'
 import TodayPlanCard from '@/components/dashboard/TodayPlanCard'
 import DailyRecordCard from '@/components/dashboard/DailyRecordCard'
@@ -90,15 +90,15 @@ export default function Dashboard() {
         todayPlans && <TodayPlanCard plans={todayPlans} />
       )}
 
-      {/* 사이트별 서류 합격률. 이 통계만 실패해도 대시보드 나머지는 보여준다. */}
+      {/* 서류 합격률. 이 통계만 실패해도 대시보드 나머지는 보여준다. */}
       {statsError ? (
         <Card className="border-slate-200 shadow-sm">
           <CardContent className="py-6 text-sm text-slate-400">
-            사이트별 서류 합격률을 불러오지 못했습니다.
+            서류 합격률을 불러오지 못했습니다.
           </CardContent>
         </Card>
       ) : (
-        jobSiteStats && <JobSitePassRate stats={jobSiteStats} />
+        jobSiteStats && <DocumentPassRate stats={jobSiteStats} />
       )}
 
       <JobSiteViewRate applications={applications} />

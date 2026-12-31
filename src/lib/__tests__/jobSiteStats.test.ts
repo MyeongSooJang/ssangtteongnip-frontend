@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { formatPassRate, sortByPassRate } from '../jobSiteStats'
+import { formatPassRate, sumDocumentPasses } from '../jobSiteStats'
 import type { JobSiteStat } from '@/api/types'
 
 const stat = (jobSite: JobSiteStat['jobSite'], applicationCount: number, documentPassedCount: number): JobSiteStat => ({
@@ -9,25 +9,21 @@ const stat = (jobSite: JobSiteStat['jobSite'], applicationCount: number, documen
   documentPassRate: applicationCount === 0 ? 0 : documentPassedCount / applicationCount,
 })
 
-describe('sortByPassRate', () => {
-  it('합격률이 높은 사이트를 앞에 둔다', () => {
-    const sorted = sortByPassRate([stat('SARAMIN', 10, 2), stat('WANTED', 4, 3), stat('JOBKOREA', 5, 1)])
+describe('sumDocumentPasses', () => {
+  it('비율의 평균이 아니라 건수를 더해 합격률을 계산한다', () => {
+    const total = sumDocumentPasses([stat('WANTED', 1, 1), stat('SARAMIN', 9, 1)])
 
-    expect(sorted.map(s => s.jobSite)).toEqual(['WANTED', 'SARAMIN', 'JOBKOREA'])
+    expect(total).toEqual({ applicationCount: 10, documentPassedCount: 2, documentPassRate: 0.2 })
   })
 
-  it('합격률이 같으면 지원 수가 많은 사이트를 앞에 둔다', () => {
-    const sorted = sortByPassRate([stat('WANTED', 2, 1), stat('SARAMIN', 10, 5)])
+  it('사이트를 지정하지 않은 지원도 합친다', () => {
+    const total = sumDocumentPasses([stat('WANTED', 2, 1), stat(null, 2, 0)])
 
-    expect(sorted.map(s => s.jobSite)).toEqual(['SARAMIN', 'WANTED'])
+    expect(total).toEqual({ applicationCount: 4, documentPassedCount: 1, documentPassRate: 0.25 })
   })
 
-  it('원본 배열의 순서를 바꾸지 않는다', () => {
-    const original = [stat('SARAMIN', 10, 2), stat('WANTED', 4, 3)]
-
-    sortByPassRate(original)
-
-    expect(original.map(s => s.jobSite)).toEqual(['SARAMIN', 'WANTED'])
+  it('지원이 없으면 0이다', () => {
+    expect(sumDocumentPasses([])).toEqual({ applicationCount: 0, documentPassedCount: 0, documentPassRate: 0 })
   })
 })
 
