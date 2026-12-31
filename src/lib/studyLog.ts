@@ -65,6 +65,11 @@ export function monthRange(monthKey: string): { from: string; to: string } {
   return { from: `${monthKey}-01`, to: toDateKey(new Date(year, month, 0)) }
 }
 
+// 월요일 시작 주의 첫 날
+export function startOfWeek(dateKey: string): string {
+  return addDays(dateKey, -((weekdayIndex(dateKey) + 6) % 7))
+}
+
 export function formatDayHeading(dateKey: string): string {
   const [, month, day] = dateKey.split('-').map(Number)
   return `${month}월 ${day}일 ${weekdayLabel(dateKey)}요일`
@@ -174,7 +179,7 @@ export interface GrowthStage {
   daysToNext: number | null
 }
 
-// 연속 일수가 min 이상이면 해당 단계다. 단계 번호는 이 배열의 위치와 같다.
+// 기록한 날의 누적 일수가 min 이상이면 해당 단계다. 단계 번호는 이 배열의 위치와 같다.
 const GROWTH_STAGES = [
   { min: 0, name: '씨앗' },
   { min: 10, name: '싹' },
@@ -184,8 +189,8 @@ const GROWTH_STAGES = [
   { min: 50, name: '꽃' },
 ] as const
 
-export function growthStage(streak: number): GrowthStage {
-  const days = Math.max(0, Math.floor(streak))
+export function growthStage(writtenDays: number): GrowthStage {
+  const days = Math.max(0, Math.floor(writtenDays))
   const index = GROWTH_STAGES.reduce((found, { min }, i) => (days >= min ? i : found), 0)
   const next = GROWTH_STAGES[index + 1]
   return {

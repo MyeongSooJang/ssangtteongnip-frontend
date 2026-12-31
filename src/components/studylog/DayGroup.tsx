@@ -40,7 +40,10 @@ export default function DayGroup({ day, today, selected, onOpen, onWrite }: DayG
                   <span className="truncate text-sm font-semibold text-ink-900">{log.title}</span>
                   <span className="shrink-0 text-xs tabular-nums text-ink-600">{formatMinutes(log.studyMinutes)}</span>
                 </span>
-                <span className="mt-0.5 block truncate text-sm text-ink-600">{summarize(log.content, 80)}</span>
+                {/* 한 줄 기록은 제목과 내용이 같아서 같은 문장을 두 번 보여주지 않는다 */}
+                {log.content !== log.title && (
+                  <span className="mt-0.5 block truncate text-sm text-ink-600">{summarize(log.content, 80)}</span>
+                )}
               </button>
             </li>
           ))}

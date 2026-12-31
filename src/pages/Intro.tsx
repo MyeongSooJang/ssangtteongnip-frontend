@@ -10,7 +10,7 @@ import { growthStage, type GrowthStage } from '@/lib/studyLog'
 
 type Stage = GrowthStage['stage']
 
-// 앱의 새싹은 연속 작성일 10일마다 한 단계 자란다. 소개 페이지는 같은 기준의 일수를 그대로 보여준다.
+// 앱의 새싹은 기록한 날 10일마다 한 단계 자란다. 소개 페이지는 같은 기준의 일수를 그대로 보여준다.
 const STAGE_DAYS = [0, 10, 20, 30, 40, 50] as const
 
 const sectionClass = 'flex min-h-[70vh] flex-col justify-center px-6 py-16 sm:px-10 lg:min-h-[90vh] lg:px-16'
@@ -243,9 +243,9 @@ export default function Intro() {
             )}
           </div>
           <p className="mt-2 text-sm font-medium tabular-nums text-ink-900 lg:mt-0 lg:text-base">
-            연속 {days}일 · {growth.name}
+            기록 {days}일 · {growth.name}
           </p>
-          <p className="mt-0.5 break-keep text-xs text-ink-600 lg:text-sm">연속 기록 10일마다 한 단계씩 자라요</p>
+          <p className="mt-0.5 break-keep text-xs text-ink-600 lg:text-sm">기록한 날 10일마다 한 단계씩 자라요</p>
         </div>
       </div>
 
@@ -254,7 +254,7 @@ export default function Intro() {
           <h1 className="break-keep text-5xl font-bold leading-[1.1] tracking-tight text-ink-900 sm:text-6xl lg:text-7xl">쓴 만큼 자라요.</h1>
           <p className="mt-6 max-w-md break-keep text-lg leading-relaxed text-ink-600 [text-wrap:pretty]">
             <strong className="font-semibold text-ink-900">쌍떡잎은 취업 준비와 매일의 학습 로그를 한곳에서 관리하는 사이트예요.</strong>{' '}
-            지원 현황, 면접 기록, 일정, 공부한 글을 모으고, 연속으로 기록할수록 새싹이 자라요.
+            지원 현황, 면접 기록, 일정, 공부한 글을 모으고, 기록할수록 새싹이 자라요.
           </p>
           {actions}
         </section>
@@ -286,7 +286,7 @@ export default function Intro() {
         <section data-stage={4} className={sectionClass}>
           <h2 className={`${headingClass} lg:text-6xl`}>오늘 공부한 걸 글로 남겨요</h2>
           <p className={bodyClass}>
-            노션처럼 쓰는 에디터에 개념 정리, 비교 표, 면접 예상 질문을 적어요. 글을 쓴 날은 잔디에 칠해지고, 연속으로 쓴 날수만큼 왼쪽의 새싹이 자라요.
+            노션처럼 쓰는 에디터에 개념 정리, 비교 표, 면접 예상 질문을 적어요. 글을 쓴 날은 잔디에 칠해지고, 글을 쓴 날수만큼 왼쪽의 새싹이 자라요.
           </p>
           <HeatGrid />
         </section>
