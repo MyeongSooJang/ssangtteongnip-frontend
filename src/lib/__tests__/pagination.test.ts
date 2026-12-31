@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { clampPage, paginate, totalPages } from '../pagination'
+import { clampPage, paginate, totalPages, visiblePages } from '../pagination'
 
 describe('clampPage', () => {
   it('범위 안의 페이지는 그대로 둔다', () => {
@@ -41,5 +41,27 @@ describe('paginate', () => {
 
   it('빈 배열은 빈 배열을 돌려준다', () => {
     expect(paginate([], 1, 8)).toEqual([])
+  })
+})
+
+describe('visiblePages', () => {
+  it('7페이지까지는 모두 보여준다', () => {
+    expect(visiblePages(4, 7)).toEqual([1, 2, 3, 4, 5, 6, 7])
+  })
+
+  it.each([
+    [1, [1, 2, 3, 4, 5, null, 51]],
+    [4, [1, 2, 3, 4, 5, null, 51]],
+    [5, [1, null, 4, 5, 6, null, 51]],
+    [47, [1, null, 46, 47, 48, null, 51]],
+    [48, [1, null, 47, 48, 49, 50, 51]],
+    [51, [1, null, 47, 48, 49, 50, 51]],
+  ])('51페이지 중 %i페이지에서는 양 끝과 현재 페이지 주변만 남긴다', (page, expected) => {
+    expect(visiblePages(page, 51)).toEqual(expected)
+  })
+
+  it('8페이지부터 생략한다', () => {
+    expect(visiblePages(4, 8)).toEqual([1, 2, 3, 4, 5, null, 8])
+    expect(visiblePages(5, 8)).toEqual([1, null, 4, 5, 6, 7, 8])
   })
 })
