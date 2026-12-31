@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import RecentApplications from '@/components/dashboard/RecentApplications'
 import JobSitePassRate from '@/components/dashboard/JobSitePassRate'
 import TodayPlanCard from '@/components/dashboard/TodayPlanCard'
+import DailyRecordCard from '@/components/dashboard/DailyRecordCard'
 import { recentApplications, RECENT_DAYS } from '@/lib/recentApplications'
 import { upcomingInterviews } from '@/lib/schedule'
 
@@ -37,6 +38,8 @@ export default function Dashboard() {
   return (
     <div className="space-y-8 p-8">
       <h1 className="text-2xl font-bold text-slate-800">대시보드</h1>
+
+      <DailyRecordCard />
 
       {/* 요약 통계 카드 */}
       <div className="grid grid-cols-2 gap-4 md:grid-cols-4">

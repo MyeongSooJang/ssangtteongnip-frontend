@@ -31,6 +31,12 @@ vi.mock('@/hooks/usePlans', () => ({
   usePlans: () => plansResult.value,
 }))
 
+vi.mock('@/hooks/useStudyLogs', () => ({
+  useStudyStats: () => ({ data: undefined }),
+  useHeatmap: () => ({ data: undefined }),
+  useCreateStudyLog: () => ({ mutate: vi.fn(), isPending: false, isError: false, isSuccess: false }),
+}))
+
 const qc = new QueryClient()
 const wrapper = ({ children }: { children: React.ReactNode }) => (
   <QueryClientProvider client={qc}><BrowserRouter>{children}</BrowserRouter></QueryClientProvider>

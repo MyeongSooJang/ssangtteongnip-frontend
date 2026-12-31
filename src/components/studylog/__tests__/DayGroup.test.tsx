@@ -22,6 +22,12 @@ function renderGroup(overrides: Partial<React.ComponentProps<typeof DayGroup>> =
 }
 
 describe('DayGroup', () => {
+  it('제목과 내용이 같은 한 줄 기록은 문장을 한 번만 보여준다', () => {
+    renderGroup({ day: { ...day, logs: [{ id: 3, studyDate: TODAY, title: '격리 수준 정리', content: '격리 수준 정리', studyMinutes: 0 }] } })
+
+    expect(screen.getAllByText('격리 수준 정리')).toHaveLength(1)
+  })
+
   it('날짜 머리글에 글 개수와 공부 시간 합계를 보여준다', () => {
     renderGroup()
 
