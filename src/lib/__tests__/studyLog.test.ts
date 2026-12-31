@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import {
   FEED_MAX_DAYS, HEATMAP_WEEKS,
   addDays, buildMonthCells, buildHeatmapWeeks, feedWindow, formatDateLabel, formatDayHeading, formatMinutes,
-  groupByDate, growthStage, hasMoreFeed, heatLevel, heatmapCellLabel, heatmapMonthLabels, heatmapRange, monthRange,
+  groupByDate, growthStage, hasMoreFeed, startOfWeek, heatLevel, heatmapCellLabel, heatmapMonthLabels, heatmapRange, monthRange,
   resolveWriteDate, shiftMonth, summarize, toDateKey, toMonthKey, weekdayLabel,
 } from '@/lib/studyLog'
 
@@ -275,5 +275,15 @@ describe('growthStage', () => {
   it('음수와 소수는 0 이상의 정수로 다룬다', () => {
     expect(growthStage(-3).stage).toBe(0)
     expect(growthStage(19.9).stage).toBe(1)
+  })
+})
+
+describe('startOfWeek', () => {
+  it.each([
+    ['2026-12-28', '2026-12-28'], // 월요일
+    ['2026-12-31', '2026-12-28'], // 목요일
+    ['2027-01-03', '2026-12-28'], // 일요일은 지난 월요일부터 센다
+  ])('%s가 속한 주는 %s에 시작한다', (date, monday) => {
+    expect(startOfWeek(date)).toBe(monday)
   })
 })

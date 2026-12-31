@@ -273,6 +273,7 @@ export interface HeatmapDay {
 
 export interface StudyStats {
   currentStreak: number
+  totalWrittenDays: number
   longestStreak: number
   monthWrittenDays: number
   todayMinutes: number

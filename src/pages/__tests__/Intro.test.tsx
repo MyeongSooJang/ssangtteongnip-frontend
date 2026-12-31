@@ -70,11 +70,11 @@ describe('Intro', () => {
     expect(screen.getByText('취업 준비 · 학습 로그 관리')).toBeInTheDocument()
   })
 
-  it('처음에는 씨앗 단계의 새싹과 연속 0일을 보여준다', () => {
+  it('처음에는 씨앗 단계의 새싹과 기록 0일을 보여준다', () => {
     renderIntro()
 
     expect(screen.getByRole('img', { name: '새싹 1단계 씨앗' })).toBeInTheDocument()
-    expect(screen.getByText('연속 0일 · 씨앗')).toBeInTheDocument()
+    expect(screen.getByText('기록 0일 · 씨앗')).toBeInTheDocument()
   })
 
   it('스크롤로 글 영역이 화면 가운데에 오면 새싹이 그 단계로 자란다', () => {
@@ -83,7 +83,7 @@ describe('Intro', () => {
 
     act(() => notifyIntersecting(section))
 
-    expect(screen.getByText('연속 30일 · 본잎')).toBeInTheDocument()
+    expect(screen.getByText('기록 30일 · 본잎')).toBeInTheDocument()
     expect(screen.getByRole('img', { name: '새싹 4단계 본잎' })).toBeInTheDocument()
   })
 
@@ -93,20 +93,20 @@ describe('Intro', () => {
 
     act(() => notifyIntersecting(section))
 
-    expect(screen.getByText('연속 50일 · 꽃')).toBeInTheDocument()
+    expect(screen.getByText('기록 50일 · 꽃')).toBeInTheDocument()
   })
 
   it('IntersectionObserver가 없는 환경에서도 씨앗 단계로 그려진다', () => {
     vi.stubGlobal('IntersectionObserver', undefined)
     renderIntro()
 
-    expect(screen.getByText('연속 0일 · 씨앗')).toBeInTheDocument()
+    expect(screen.getByText('기록 0일 · 씨앗')).toBeInTheDocument()
   })
 
-  it('연속 10일마다 한 단계 자라는 규칙을 새싹 옆에 항상 보여준다', () => {
+  it('기록 10일마다 한 단계 자라는 규칙을 새싹 옆에 항상 보여준다', () => {
     renderIntro()
 
-    expect(screen.getByText('연속 기록 10일마다 한 단계씩 자라요')).toBeInTheDocument()
+    expect(screen.getByText('기록한 날 10일마다 한 단계씩 자라요')).toBeInTheDocument()
   })
 
   it('모양만 보여주는 그림에는 모두 예시 표시가 붙는다', () => {
