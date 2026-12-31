@@ -1,15 +1,17 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { apiClient } from '@/lib/axios'
 import {
+  cancelApplicationDocumentPass,
   createApplication,
   getJobSiteStats,
+  passApplicationDocument,
   updateApplicationDeadline,
   updateApplicationJobSite,
   updateApplicationResumeView,
 } from '@/api/applications'
 
 vi.mock('@/lib/axios', () => ({
-  apiClient: { get: vi.fn(), post: vi.fn(), patch: vi.fn() },
+  apiClient: { get: vi.fn(), post: vi.fn(), patch: vi.fn(), delete: vi.fn() },
 }))
 
 describe('applications API', () => {
@@ -44,6 +46,24 @@ describe('applications API', () => {
 
     expect(apiClient.get).toHaveBeenCalledWith('/api/applications/stats/job-site')
     expect(result).toEqual(stats)
+  })
+
+  it('passApplicationDocument: POST /api/applications/{id}/document-pass를 호출한다', async () => {
+    vi.mocked(apiClient.post).mockResolvedValue({ data: { success: true, data: { id: 7, documentPassed: true } } })
+
+    const result = await passApplicationDocument(7)
+
+    expect(apiClient.post).toHaveBeenCalledWith('/api/applications/7/document-pass')
+    expect(result.documentPassed).toBe(true)
+  })
+
+  it('cancelApplicationDocumentPass: DELETE /api/applications/{id}/document-pass를 호출한다', async () => {
+    vi.mocked(apiClient.delete).mockResolvedValue({ data: { success: true, data: { id: 7, documentPassed: false } } })
+
+    const result = await cancelApplicationDocumentPass(7)
+
+    expect(apiClient.delete).toHaveBeenCalledWith('/api/applications/7/document-pass')
+    expect(result.documentPassed).toBe(false)
   })
 
   it('createApplication: 마감일이 있으면 요청 본문에 함께 담는다', async () => {

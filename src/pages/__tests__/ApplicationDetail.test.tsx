@@ -27,6 +27,7 @@ vi.mock('@/hooks/useApplications', () => ({
   useUpdateApplicationJobSite: () => ({ mutate: jobSiteMutate, isPending: false }),
   useUpdateApplicationDeadline: () => ({ mutate: vi.fn(), isPending: false }),
   useUpdateApplicationResumeView: () => ({ mutate: vi.fn(), isPending: false }),
+  useUpdateApplicationDocumentPass: () => ({ mutate: vi.fn(), isPending: false, isError: false }),
 }))
 
 vi.mock('@/hooks/useReviews', () => ({

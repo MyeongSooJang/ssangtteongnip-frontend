@@ -82,10 +82,12 @@ export interface Application {
   resumeView?: ResumeView
   // 마감일 + 1달이 지나 자동으로 불합격된 시각. 직접 불합격 처리했거나 불합격이 아니면 null이다.
   autoRejectedAt?: string | null
+  // 서류 합격 여부. 면접이 등록됐거나 직접 표시한 지원이며, 이후 불합격해도 유지된다.
+  documentPassed?: boolean
   createdAt: string
 }
 
-// 사이트별 서류 합격 통계 한 줄. 서류 합격은 면접 일정이 잡힌 지원 건을 뜻한다.
+// 사이트별 서류 합격 통계 한 줄. 서류 합격은 면접이 등록됐거나 직접 서류 합격으로 표시한 지원 건을 뜻한다.
 // 지원이 없는 사이트는 내려오지 않는다. 사이트가 비어 있는 지원 건은 jobSite가 null인 한 줄로 묶여 온다.
 export interface JobSiteStat {
   jobSite: JobSite | null

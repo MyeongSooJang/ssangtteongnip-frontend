@@ -132,12 +132,12 @@ describe('Dashboard', () => {
     expect(screen.queryByText('면접 일정 달력')).not.toBeInTheDocument()
   })
 
-  describe('사이트별 서류 합격률', () => {
+  describe('서류 합격률', () => {
     it('합격률을 보여준다', () => {
       render(<Dashboard />, { wrapper })
 
-      expect(screen.getByText('사이트별 서류 합격률')).toBeInTheDocument()
-      expect(screen.getByRole('meter', { name: 'Wanted 서류 합격률' })).toHaveAttribute('aria-valuenow', '75')
+      expect(screen.getByText('서류 합격률')).toBeInTheDocument()
+      expect(screen.getByRole('meter', { name: '전체 서류 합격률' })).toHaveAttribute('aria-valuenow', '75')
     })
 
     it('불러오는 중이면 카드도 오류 문구도 보여주지 않는다', () => {
@@ -145,8 +145,8 @@ describe('Dashboard', () => {
 
       render(<Dashboard />, { wrapper })
 
-      expect(screen.queryByText('사이트별 서류 합격률')).not.toBeInTheDocument()
-      expect(screen.queryByText('사이트별 서류 합격률을 불러오지 못했습니다.')).not.toBeInTheDocument()
+      expect(screen.queryByText('서류 합격률')).not.toBeInTheDocument()
+      expect(screen.queryByText('서류 합격률을 불러오지 못했습니다.')).not.toBeInTheDocument()
     })
 
     it('합격률만 불러오지 못하면 그 자리에 안내하고 나머지 대시보드는 그대로 보여준다', () => {
@@ -154,7 +154,7 @@ describe('Dashboard', () => {
 
       render(<Dashboard />, { wrapper })
 
-      expect(screen.getByText('사이트별 서류 합격률을 불러오지 못했습니다.')).toBeInTheDocument()
+      expect(screen.getByText('서류 합격률을 불러오지 못했습니다.')).toBeInTheDocument()
       expect(screen.getByText('전체 지원').parentElement!.parentElement).toHaveTextContent('2')
     })
   })

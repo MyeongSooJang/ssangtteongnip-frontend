@@ -6,10 +6,12 @@ import type { Application } from '@/api/types'
 
 const updateDeadline = vi.hoisted(() => vi.fn())
 const updateResumeView = vi.hoisted(() => vi.fn())
+const documentPass = vi.hoisted(() => ({ mutate: vi.fn(), isPending: false, isError: false }))
 
 vi.mock('@/hooks/useApplications', () => ({
   useUpdateApplicationDeadline: () => ({ mutate: updateDeadline, isPending: false }),
   useUpdateApplicationResumeView: () => ({ mutate: updateResumeView, isPending: false }),
+  useUpdateApplicationDocumentPass: () => documentPass,
 }))
 
 const base: Application = {
@@ -26,7 +28,59 @@ const base: Application = {
 }
 
 describe('ApplicationPostingSection', () => {
-  beforeEach(() => vi.clearAllMocks())
+  beforeEach(() => {
+    vi.clearAllMocks()
+    documentPass.isPending = false
+    documentPass.isError = false
+  })
+
+  it('불합격한 지원도 서류 합격으로 체크할 수 있다', async () => {
+    render(<ApplicationPostingSection application={{ ...base, status: 'REJECTED', documentPassed: false }} />)
+
+    await userEvent.click(screen.getByRole('checkbox', { name: '서류 합격' }))
+
+    expect(documentPass.mutate).toHaveBeenCalledWith(true)
+  })
+
+  it('잘못 체크한 서류 합격은 해제할 수 있다', async () => {
+    render(<ApplicationPostingSection application={{ ...base, status: 'REJECTED', documentPassed: true }} />)
+    const checkbox = screen.getByRole('checkbox', { name: '서류 합격' })
+    expect(checkbox).toBeChecked()
+
+    await userEvent.click(checkbox)
+
+    expect(documentPass.mutate).toHaveBeenCalledWith(false)
+  })
+
+  it.each(['INTERVIEW', 'ACCEPTED'] as const)('%s 상태의 지원은 서류 합격을 해제할 수 없다', (status) => {
+    render(<ApplicationPostingSection application={{ ...base, status, documentPassed: true }} />)
+
+    const checkbox = screen.getByRole('checkbox', { name: '서류 합격' })
+    expect(checkbox).toBeChecked()
+    expect(checkbox).toBeDisabled()
+  })
+
+  it('저장하는 동안에는 서류 합격을 다시 누를 수 없다', () => {
+    documentPass.isPending = true
+
+    render(<ApplicationPostingSection application={base} />)
+
+    expect(screen.getByRole('checkbox', { name: '서류 합격' })).toBeDisabled()
+  })
+
+  it('서류 합격 저장에 실패하면 안내한다', () => {
+    documentPass.isError = true
+
+    render(<ApplicationPostingSection application={base} />)
+
+    expect(screen.getByRole('alert')).toHaveTextContent('서류 합격 여부를 저장하지 못했습니다')
+  })
+
+  it('서류 합격으로 체크한 지원에는 자동 불합격 예정 안내를 보여주지 않는다', () => {
+    render(<ApplicationPostingSection application={{ ...base, documentPassed: true }} />)
+
+    expect(screen.queryByText(/까지 결과가 없으면/)).not.toBeInTheDocument()
+  })
 
   it('열람 여부와 마감일을 보여준다', () => {
     render(<ApplicationPostingSection application={base} />)

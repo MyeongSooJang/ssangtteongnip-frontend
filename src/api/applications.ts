@@ -24,3 +24,9 @@ export const updateApplicationResumeView = (id: number, resumeView: ResumeView) 
 
 export const updateApplicationStatus = (id: number, status: ApplicationStatus) =>
   apiClient.patch<ApiResponse<Application>>(`/api/applications/${id}/status`, { status }).then(r => r.data.data)
+
+export const passApplicationDocument = (id: number) =>
+  apiClient.post<ApiResponse<Application>>(`/api/applications/${id}/document-pass`).then(r => r.data.data)
+
+export const cancelApplicationDocumentPass = (id: number) =>
+  apiClient.delete<ApiResponse<Application>>(`/api/applications/${id}/document-pass`).then(r => r.data.data)
