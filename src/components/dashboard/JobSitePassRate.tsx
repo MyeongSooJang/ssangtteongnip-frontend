@@ -15,7 +15,7 @@ export default function JobSitePassRate({ stats }: Props) {
     <Card className="border-slate-200 shadow-sm">
       <CardHeader className="pb-3">
         <CardTitle className="text-base font-semibold text-slate-700">사이트별 서류 합격률</CardTitle>
-        <p className="text-xs text-slate-400">면접 일정이 잡힌 지원 건 ÷ 전체 지원 건</p>
+        <p className="text-xs text-slate-400">서류 합격한 지원 건 ÷ 전체 지원 건</p>
       </CardHeader>
       <CardContent>
         {rows.length === 0 ? (
