@@ -5,6 +5,7 @@ import { toDateKey } from '@/lib/studyLog'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import RecentApplications from '@/components/dashboard/RecentApplications'
 import JobSitePassRate from '@/components/dashboard/JobSitePassRate'
+import JobSiteViewRate from '@/components/dashboard/JobSiteViewRate'
 import TodayPlanCard from '@/components/dashboard/TodayPlanCard'
 import DailyRecordCard from '@/components/dashboard/DailyRecordCard'
 import { recentApplications, RECENT_DAYS } from '@/lib/recentApplications'
@@ -99,6 +100,8 @@ export default function Dashboard() {
       ) : (
         jobSiteStats && <JobSitePassRate stats={jobSiteStats} />
       )}
+
+      <JobSiteViewRate applications={applications} />
 
       {/* 다가오는 일정 */}
       <Card className="border-slate-200 shadow-sm">

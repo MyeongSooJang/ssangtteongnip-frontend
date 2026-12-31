@@ -1,6 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import JobSiteRateRow from '@/components/dashboard/JobSiteRateRow'
 import { jobSiteLabel } from '@/lib/jobSite'
-import { formatPassRate, sortByPassRate } from '@/lib/jobSiteStats'
+import { sortByPassRate } from '@/lib/jobSiteStats'
 import type { JobSiteStat } from '@/api/types'
 
 interface Props {
@@ -21,34 +22,16 @@ export default function JobSitePassRate({ stats }: Props) {
           <p className="py-2 text-sm text-slate-400">지원 내역이 없습니다.</p>
         ) : (
           <ul className="space-y-3">
-            {rows.map(s => {
-              const percent = Math.round(s.documentPassRate * 100)
-              const label = s.jobSite ? jobSiteLabel(s.jobSite) : '미지정'
-              return (
-                <li key={s.jobSite ?? 'UNSET'} className="grid grid-cols-[5.5rem_1fr_auto] items-center gap-3 text-sm">
-                  <span className="truncate text-slate-700">{label}</span>
-                  <div
-                    role="meter"
-                    aria-label={`${label} 서류 합격률`}
-                    aria-valuemin={0}
-                    aria-valuemax={100}
-                    aria-valuenow={percent}
-                    aria-valuetext={`${s.applicationCount}건 중 ${s.documentPassedCount}건, ${percent}%`}
-                    className="h-2 rounded-full bg-brand-100"
-                  >
-                    <div className="h-full rounded-full bg-brand-500" style={{ width: `${percent}%` }} />
-                  </div>
-                  <span className="flex items-baseline tabular-nums">
-                    <span className="w-11 text-right font-semibold text-slate-800">
-                      {formatPassRate(s.documentPassRate)}
-                    </span>
-                    <span className="ml-2 w-14 text-xs text-slate-400">
-                      {s.documentPassedCount}/{s.applicationCount}건
-                    </span>
-                  </span>
-                </li>
-              )
-            })}
+            {rows.map(s => (
+              <JobSiteRateRow
+                key={s.jobSite ?? 'UNSET'}
+                label={s.jobSite ? jobSiteLabel(s.jobSite) : '미지정'}
+                rateName="서류 합격률"
+                rate={s.documentPassRate}
+                count={s.documentPassedCount}
+                total={s.applicationCount}
+              />
+            ))}
           </ul>
         )}
       </CardContent>

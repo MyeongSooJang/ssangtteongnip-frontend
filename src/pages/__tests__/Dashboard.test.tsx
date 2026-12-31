@@ -11,8 +11,8 @@ const jobSiteStatsResult = vi.hoisted(() => ({
 vi.mock('@/hooks/useApplications', () => ({
   useApplications: () => ({
     data: [
-      { id: 1, company: { name: '카카오' }, position: '백엔드', status: 'RESUME_SUBMITTED', appliedDate: '2026-10-01', createdAt: '' },
-      { id: 2, company: { name: '네이버' }, position: '백엔드', status: 'ACCEPTED', appliedDate: '2026-10-05', createdAt: '' },
+      { id: 1, company: { name: '카카오' }, position: '백엔드', status: 'RESUME_SUBMITTED', appliedDate: '2026-10-01', jobSite: 'SARAMIN', resumeView: 'VIEWED', createdAt: '' },
+      { id: 2, company: { name: '네이버' }, position: '백엔드', status: 'ACCEPTED', appliedDate: '2026-10-05', jobSite: 'SARAMIN', resumeView: 'NOT_VIEWED', createdAt: '' },
     ],
     isLoading: false,
   }),
@@ -120,6 +120,11 @@ describe('Dashboard', () => {
       expect(screen.getByText('오늘 계획을 불러오지 못했습니다.')).toBeInTheDocument()
       expect(screen.getByText('전체 지원').parentElement!.parentElement).toHaveTextContent('2')
     })
+  })
+
+  it('지원 내역으로 계산한 사이트별 이력서 열람률을 보여준다', () => {
+    render(<Dashboard />, { wrapper })
+    expect(screen.getByRole('meter', { name: '사람인 이력서 열람률' })).toHaveAttribute('aria-valuenow', '50')
   })
 
   it('면접 일정 달력은 대시보드에 보여주지 않는다', () => {
