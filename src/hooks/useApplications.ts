@@ -3,6 +3,7 @@ import {
   getApplications, getApplication, getJobSiteStats,
   createApplication, updateApplicationStatus, updateApplicationJobSite,
   updateApplicationDeadline, updateApplicationResumeView,
+  passApplicationDocument, cancelApplicationDocumentPass,
 } from '@/api/applications'
 import type { ApplicationStatus, CreateApplicationRequest, JobSite, ResumeView } from '@/api/types'
 
@@ -54,6 +55,15 @@ export const useUpdateApplicationResumeView = (id: number) => {
       queryClient.invalidateQueries({ queryKey: ['applications'] })
       queryClient.invalidateQueries({ queryKey: ['applications', id] })
     },
+  })
+}
+
+// ['applications']로 시작하는 키를 모두 갱신하므로 상세와 대시보드 합격률도 함께 바뀐다.
+export const useUpdateApplicationDocumentPass = (id: number) => {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: (passed: boolean) => (passed ? passApplicationDocument(id) : cancelApplicationDocumentPass(id)),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['applications'] }),
   })
 }
 
