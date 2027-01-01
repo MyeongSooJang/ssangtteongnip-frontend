@@ -27,9 +27,14 @@ describe('validateFile', () => {
     expect(validateFile(new File([], 'a.pdf', { type: 'application/pdf' }))).toBe('비어 있는 파일은 업로드할 수 없습니다.')
   })
 
-  it('5MB를 넘으면 안내한다', () => {
-    const big = new File([new Uint8Array(5 * 1024 * 1024 + 1)], 'a.pdf', { type: 'application/pdf' })
-    expect(validateFile(big)).toBe('파일 크기는 5MB 이하여야 합니다.')
+  it('정확히 10MB인 파일은 통과한다', () => {
+    const limit = new File([new Uint8Array(10 * 1024 * 1024)], 'a.pdf', { type: 'application/pdf' })
+    expect(validateFile(limit)).toBeNull()
+  })
+
+  it('10MB를 넘으면 안내한다', () => {
+    const big = new File([new Uint8Array(10 * 1024 * 1024 + 1)], 'a.pdf', { type: 'application/pdf' })
+    expect(validateFile(big)).toBe('파일 크기는 10MB 이하여야 합니다.')
   })
 })
 
@@ -46,7 +51,7 @@ describe('getFileErrorMessage', () => {
 
   it.each([
     ['INVALID_FILE_TYPE', 400, 'PDF 파일만 올릴 수 있습니다.'],
-    ['FILE_TOO_LARGE', 413, '5MB를 넘는 파일입니다.'],
+    ['FILE_TOO_LARGE', 413, '올릴 수 있는 파일 크기를 넘었습니다.'],
     ['EMPTY_FILE', 400, '빈 파일입니다.'],
     ['INVALID_FILE_CATEGORY', 400, '종류가 올바르지 않습니다.'],
     ['FILE_NOT_FOUND', 404, '이미 삭제된 파일입니다.'],

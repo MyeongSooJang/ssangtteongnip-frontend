@@ -68,7 +68,7 @@ export default function FileListCard({ files }: { files: UserFile[] }) {
   const busy = upload.isPending || remove.isPending
 
   return (
-    <SectionCard title="파일" description="PDF 파일만 올릴 수 있고, 한 파일당 최대 5MB입니다. 종류를 고른 뒤 올려 주세요.">
+    <SectionCard title="파일" description="PDF 파일만 올릴 수 있고, 한 파일당 최대 10MB입니다. 종류를 고른 뒤 올려 주세요.">
       <input
         ref={inputRef}
         type="file"
