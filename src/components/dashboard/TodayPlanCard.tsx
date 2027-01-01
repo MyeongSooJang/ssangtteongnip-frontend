@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import type { Plan } from '@/api/types'
 import { STATUS_LABELS } from '@/lib/plan'
-import DashboardCard from '@/components/dashboard/DashboardCard'
+import { SectionCard } from '@/components/ui/section-card'
 import StatusMark from '@/components/plan/StatusMark'
 
 const VISIBLE = 3
@@ -13,7 +13,7 @@ export default function TodayPlanCard({ plans }: { plans: Plan[] }) {
   const rest = sorted.length - VISIBLE
 
   return (
-    <DashboardCard
+    <SectionCard
       title="오늘 계획"
       aside={
         <Link to="/plans" className="text-sm font-medium text-brand-700 hover:underline">
@@ -40,6 +40,6 @@ export default function TodayPlanCard({ plans }: { plans: Plan[] }) {
             {rest > 0 && <p className="mt-2 text-sm text-ink-600">외 {rest}개</p>}
           </>
         )}
-    </DashboardCard>
+    </SectionCard>
   )
 }

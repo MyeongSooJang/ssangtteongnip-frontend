@@ -4,12 +4,13 @@ import {
   useUpdateApplicationDocumentPass,
   useUpdateApplicationResumeView,
 } from '@/hooks/useApplications'
+import DetailRow from '@/components/applications/DetailRow'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
 import { addOneMonth, resumeViewLabel } from '@/lib/application'
 import type { Application, ResumeView } from '@/api/types'
 
+// 지원 정보 카드 안에 들어가는 줄들. 테두리와 구분선은 감싸는 쪽에서 그린다.
 export default function ApplicationPostingSection({ application }: { application: Application }) {
   const { mutate: updateDeadline, isPending: deadlinePending } = useUpdateApplicationDeadline(application.id)
   const { mutate: updateResumeView, isPending: viewPending } = useUpdateApplicationResumeView(application.id)
@@ -30,73 +31,79 @@ export default function ApplicationPostingSection({ application }: { application
     application.status === 'RESUME_SUBMITTED' && !documentPassed ? application.deadline : null
 
   return (
-    <div className="space-y-4 text-sm">
-      <div className="space-y-1">
-        <span className="text-slate-500">열람 여부</span>
-        <div className="flex items-center gap-2">
-          <p className="font-medium">{resumeViewLabel(application.resumeView)}</p>
-          <Button
-            variant="outline"
-            size="sm"
-            disabled={viewPending}
-            onClick={() => updateResumeView(nextView)}
-          >
-            {nextView === 'VIEWED' ? '열람으로 표시' : '미열람으로 표시'}
-          </Button>
-        </div>
-      </div>
+    <>
+      <DetailRow label="열람 여부">
+        <span className="text-ink-600">{resumeViewLabel(application.resumeView)}</span>
+        <Button
+          variant="outline"
+          size="sm"
+          disabled={viewPending}
+          onClick={() => updateResumeView(nextView)}
+        >
+          {nextView === 'VIEWED' ? '열람으로 표시' : '미열람으로 표시'}
+        </Button>
+      </DetailRow>
 
-      <div className="space-y-1">
-        <div className="flex items-center gap-2">
-          <input
-            id="document-passed"
-            type="checkbox"
-            className="h-4 w-4 accent-brand-600"
-            checked={documentPassed}
-            disabled={documentPassFixed || documentPassPending}
-            onChange={(e) => updateDocumentPass(e.target.checked)}
-          />
-          <Label htmlFor="document-passed">서류 합격</Label>
-        </div>
-        <p className="text-slate-500">
-          {documentPassFixed
-            ? '면접 단계로 넘어간 지원은 항상 서류 합격으로 계산됩니다.'
-            : '면접에서 떨어진 지원도 체크하면 서류 합격률에 반영됩니다.'}
-        </p>
-        {documentPassFailed && (
-          <p role="alert" className="text-red-500">서류 합격 여부를 저장하지 못했습니다. 다시 시도해 주세요.</p>
-        )}
-      </div>
+      <DetailRow
+        label="서류 합격"
+        htmlFor="document-passed"
+        description={
+          <>
+            <p className="text-xs text-ink-600">
+              {documentPassFixed
+                ? '면접 단계로 넘어간 지원은 항상 서류 합격으로 계산됩니다.'
+                : '면접에서 떨어진 지원도 체크하면 서류 합격률에 반영됩니다.'}
+            </p>
+            {documentPassFailed && (
+              <p role="alert" className="text-danger">서류 합격 여부를 저장하지 못했습니다. 다시 시도해 주세요.</p>
+            )}
+          </>
+        }
+      >
+        <input
+          id="document-passed"
+          type="checkbox"
+          className="h-5 w-5 accent-brand-500"
+          checked={documentPassed}
+          disabled={documentPassFixed || documentPassPending}
+          onChange={(e) => updateDocumentPass(e.target.checked)}
+        />
+      </DetailRow>
 
-      <div className="space-y-1">
-        <Label htmlFor="posting-deadline">공고 마감일</Label>
-        <div className="flex items-center gap-2">
-          <Input
-            id="posting-deadline"
-            type="date"
-            className="w-48"
-            value={deadline}
-            onChange={(e) => setDeadline(e.target.value)}
-          />
-          <Button
-            size="sm"
-            disabled={!canSaveDeadline || deadlinePending}
-            onClick={() => updateDeadline(deadline)}
-          >
-            마감일 저장
-          </Button>
-        </div>
-        {pendingDeadline && (
-          <p className="text-slate-500">
-            {addOneMonth(pendingDeadline)}까지 결과가 없으면 다음 날 오전 7시(KST)에 자동으로 불합격 처리됩니다.
-          </p>
-        )}
-        {application.autoRejectedAt && (
-          <p className="text-slate-500">
-            {application.autoRejectedAt.slice(0, 10)}에 자동으로 불합격 처리되었습니다.
-          </p>
-        )}
-      </div>
-    </div>
+      <DetailRow
+        label="공고 마감일"
+        htmlFor="posting-deadline"
+        description={
+          <>
+            {pendingDeadline && (
+              <p className="text-xs text-ink-600">
+                {addOneMonth(pendingDeadline)}까지 결과가 없으면 다음 날 오전 7시(KST)에 자동으로 불합격 처리됩니다.
+              </p>
+            )}
+            {application.autoRejectedAt && (
+              <p className="text-xs text-ink-600">
+                {application.autoRejectedAt.slice(0, 10)}에 자동으로 불합격 처리되었습니다.
+              </p>
+            )}
+          </>
+        }
+      >
+        <Input
+          id="posting-deadline"
+          type="date"
+          className="h-9 w-40"
+          value={deadline}
+          onChange={(e) => setDeadline(e.target.value)}
+        />
+        <Button
+          variant="outline"
+          size="sm"
+          disabled={!canSaveDeadline || deadlinePending}
+          onClick={() => updateDeadline(deadline)}
+        >
+          마감일 저장
+        </Button>
+      </DetailRow>
+    </>
   )
 }

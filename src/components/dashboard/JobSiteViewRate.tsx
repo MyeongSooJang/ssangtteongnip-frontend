@@ -1,4 +1,4 @@
-import DashboardCard from '@/components/dashboard/DashboardCard'
+import { SectionCard } from '@/components/ui/section-card'
 import JobSiteRateRow from '@/components/dashboard/JobSiteRateRow'
 import { jobSiteLabel } from '@/lib/jobSite'
 import { formatPassRate } from '@/lib/jobSiteStats'
@@ -13,7 +13,7 @@ export default function JobSiteViewRate({ applications }: Props) {
   const { total, sites } = summarizeResumeViews(applications)
 
   return (
-    <DashboardCard
+    <SectionCard
       title="사이트별 이력서 열람률"
       description="기업이 열람한 지원 건 ÷ 지원 건. 열람 여부를 알 수 없는 자사 홈페이지·기타·미지정은 제외"
       aside={
@@ -43,6 +43,6 @@ export default function JobSiteViewRate({ applications }: Props) {
             ))}
           </ul>
         )}
-    </DashboardCard>
+    </SectionCard>
   )
 }

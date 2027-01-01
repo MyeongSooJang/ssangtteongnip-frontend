@@ -1,5 +1,5 @@
 import { useReviews } from '@/hooks/useReviews'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { SectionCard } from '@/components/ui/section-card'
 import ReviewForm from '@/components/reviews/ReviewForm'
 
 // 지원 상세의 면접 메모. 면접 일정을 등록하면 서버가 만든 후기(Review)를 메모로 수정한다.
@@ -8,11 +8,7 @@ export default function InterviewMemo({ applicationId }: { applicationId: number
   const review = reviews.find((r) => r.application.id === applicationId)
 
   return (
-    <Card>
-      <CardHeader className="pb-2">
-        <CardTitle className="text-base">면접 메모</CardTitle>
-      </CardHeader>
-      <CardContent>
+    <SectionCard title="면접 메모">
         {review ? (
           <ReviewForm
             key={review.id}
@@ -23,9 +19,8 @@ export default function InterviewMemo({ applicationId }: { applicationId: number
             saveLabel="메모 저장"
           />
         ) : (
-          <p className="text-sm text-slate-400">서류합격 후 면접 일정을 등록하면 메모를 남길 수 있습니다.</p>
+          <p className="text-sm text-ink-600">서류합격 후 면접 일정을 등록하면 메모를 남길 수 있습니다.</p>
         )}
-      </CardContent>
-    </Card>
+    </SectionCard>
   )
 }

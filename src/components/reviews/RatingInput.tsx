@@ -22,7 +22,7 @@ export default function RatingInput({ value, onChange, label }: RatingInputProps
         >
           <Star
             size={20}
-            className={cn(n <= value ? 'fill-amber-400 text-amber-400' : 'text-slate-300')}
+            className={cn(n <= value ? 'fill-amber-400 text-amber-400' : 'text-ink-400')}
           />
         </button>
       ))}

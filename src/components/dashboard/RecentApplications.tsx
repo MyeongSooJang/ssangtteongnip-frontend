@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import StatusBadge from '@/components/applications/StatusBadge'
-import DashboardCard from '@/components/dashboard/DashboardCard'
+import { SectionCard } from '@/components/ui/section-card'
 import { RECENT_VISIBLE } from '@/lib/recentApplications'
 import type { Application } from '@/api/types'
 
@@ -16,7 +16,7 @@ export default function RecentApplications({ applications, days }: Props) {
   const visible = expanded ? applications : applications.slice(0, RECENT_VISIBLE)
 
   return (
-    <DashboardCard title="최근 지원 현황" description={`최근 ${days}일 동안 지원한 건`}>
+    <SectionCard title="최근 지원 현황" description={`최근 ${days}일 동안 지원한 건`}>
         {applications.length === 0 ? (
           <p className="text-sm text-ink-600">최근 {days}일 동안 지원한 내역이 없습니다.</p>
         ) : (
@@ -44,6 +44,6 @@ export default function RecentApplications({ applications, days }: Props) {
             )}
           </>
         )}
-    </DashboardCard>
+    </SectionCard>
   )
 }

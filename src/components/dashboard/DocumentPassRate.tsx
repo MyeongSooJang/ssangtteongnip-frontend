@@ -1,4 +1,4 @@
-import DashboardCard from '@/components/dashboard/DashboardCard'
+import { SectionCard } from '@/components/ui/section-card'
 import JobSiteRateRow from '@/components/dashboard/JobSiteRateRow'
 import { sumDocumentPasses } from '@/lib/jobSiteStats'
 import type { JobSiteStat } from '@/api/types'
@@ -11,7 +11,7 @@ export default function DocumentPassRate({ stats }: Props) {
   const total = sumDocumentPasses(stats)
 
   return (
-    <DashboardCard title="서류 합격률" description="서류 합격한 지원 건 ÷ 전체 지원 건">
+    <SectionCard title="서류 합격률" description="서류 합격한 지원 건 ÷ 전체 지원 건">
         {total.applicationCount === 0 ? (
           <p className="text-sm text-ink-600">지원 내역이 없습니다.</p>
         ) : (
@@ -25,6 +25,6 @@ export default function DocumentPassRate({ stats }: Props) {
             />
           </ul>
         )}
-    </DashboardCard>
+    </SectionCard>
   )
 }

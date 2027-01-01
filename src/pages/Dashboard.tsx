@@ -3,7 +3,7 @@ import { useSchedules } from '@/hooks/useSchedules'
 import { usePlans } from '@/hooks/usePlans'
 import { toDateKey } from '@/lib/studyLog'
 import { Card } from '@/components/ui/card'
-import DashboardCard from '@/components/dashboard/DashboardCard'
+import { SectionCard } from '@/components/ui/section-card'
 import RecentApplications from '@/components/dashboard/RecentApplications'
 import DocumentPassRate from '@/components/dashboard/DocumentPassRate'
 import JobSiteViewRate from '@/components/dashboard/JobSiteViewRate'
@@ -59,7 +59,7 @@ export default function Dashboard() {
           todayPlans && <TodayPlanCard plans={todayPlans} />
         )}
 
-        <DashboardCard title="다가오는 일정">
+        <SectionCard title="다가오는 일정">
           {upcoming.length === 0 ? (
             <p className="text-sm text-ink-600">{UPCOMING_DAYS}일 이내 예정된 면접이 없습니다.</p>
           ) : (
@@ -77,7 +77,7 @@ export default function Dashboard() {
               ))}
             </ul>
           )}
-        </DashboardCard>
+        </SectionCard>
       </div>
 
       <Card className="rounded-xl border-line p-6 shadow-none">
