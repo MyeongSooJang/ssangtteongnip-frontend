@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { useSchedules, useCreateSchedule } from '@/hooks/useSchedules'
 import { useApplications } from '@/hooks/useApplications'
-import InterviewCalendar from '@/components/schedules/InterviewCalendar'
 import { upcomingSchedules } from '@/lib/schedule'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -189,8 +188,6 @@ export default function Schedules() {
           </ul>
         )}
       </SectionCard>
-
-      <InterviewCalendar schedules={schedules} />
     </div>
   )
 }
