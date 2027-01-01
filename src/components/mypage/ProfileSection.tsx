@@ -7,6 +7,7 @@ import { getErrorMessage } from '@/lib/errors'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
+import { SectionCard } from '@/components/ui/section-card'
 import { Textarea } from '@/components/ui/textarea'
 import type { FieldDef, SectionDef } from './sections'
 
@@ -42,29 +43,21 @@ export default function ProfileSection({ section, profile }: ProfileSectionProps
     })
   }
 
-  const Icon = section.icon
-
   return (
-    <section
-      aria-labelledby={`section-${section.id}`}
-      className="rounded-xl border border-line bg-white p-4 sm:p-6 shadow-[0_1px_2px_rgba(16,24,40,0.05)] animate-fade-up motion-reduce:animate-none"
-    >
-      <header className="flex items-center justify-between mb-5">
-        <h2 id={`section-${section.id}`} className="flex items-center gap-2 text-xl font-semibold text-ink-900">
-          <Icon size={18} className="text-brand-500" aria-hidden />
-          {section.title}
-        </h2>
-        {!editing && (
+    <SectionCard
+      title={section.title}
+      aside={
+        !editing && (
           <Button type="button" variant="ghost" size="sm" onClick={startEdit} aria-label={`${section.title} 수정`}>
-            <Pencil /> 수정
+            <Pencil aria-hidden /> 수정
           </Button>
-        )}
-      </header>
-
+        )
+      }
+    >
       {editing ? (
         <form onSubmit={handleSubmit} className="space-y-4">
           {section.fields.map(field => (
-            <div key={field.key} className="space-y-1.5">
+            <div key={field.key} className="space-y-2">
               <Label htmlFor={`field-${field.key}`} className="text-ink-900">
                 {field.label}{field.required && ' *'}
               </Label>
@@ -113,13 +106,13 @@ export default function ProfileSection({ section, profile }: ProfileSectionProps
                 <dt className="text-sm text-ink-600">{field.label}</dt>
                 <dd className="text-sm text-ink-900 break-words whitespace-pre-wrap">
                   {value === '' ? (
-                    <span className="text-ink-400">-</span>
+                    <span className="text-ink-600">-</span>
                   ) : field.type === 'url' ? (
                     <a
                       href={value}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-brand-600 hover:underline"
+                      className="font-medium text-brand-700 hover:underline"
                     >
                       {value}
                     </a>
@@ -132,6 +125,6 @@ export default function ProfileSection({ section, profile }: ProfileSectionProps
           })}
         </dl>
       )}
-    </section>
+    </SectionCard>
   )
 }

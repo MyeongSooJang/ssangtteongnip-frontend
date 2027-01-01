@@ -1,4 +1,3 @@
-import { GraduationCap, Link2, Target, User, type LucideIcon } from 'lucide-react'
 import type { Profile } from '@/api/types'
 
 export type ProfileFieldKey = keyof Omit<Profile, 'files'>
@@ -16,7 +15,6 @@ export interface FieldDef {
 export interface SectionDef {
   id: 'basic' | 'links' | 'career' | 'about'
   title: string
-  icon: LucideIcon
   fields: FieldDef[]
 }
 
@@ -25,7 +23,6 @@ export const PROFILE_SECTIONS: SectionDef[] = [
   {
     id: 'basic',
     title: '기본 정보',
-    icon: User,
     fields: [
       { key: 'name', label: '이름', type: 'text', required: true },
       { key: 'email', label: '이메일', type: 'text', readOnly: true },
@@ -38,7 +35,6 @@ export const PROFILE_SECTIONS: SectionDef[] = [
   {
     id: 'links',
     title: '링크',
-    icon: Link2,
     fields: [
       { key: 'githubUrl', label: 'GitHub', type: 'url', placeholder: 'https://github.com/...', maxLength: 300 },
       { key: 'blogUrl', label: '블로그', type: 'url', placeholder: 'https://', maxLength: 300 },
@@ -48,7 +44,6 @@ export const PROFILE_SECTIONS: SectionDef[] = [
   {
     id: 'career',
     title: '학력 · 경력',
-    icon: GraduationCap,
     fields: [
       { key: 'education', label: '학력 요약', type: 'textarea', placeholder: '최종 학력, 학교/전공 등', maxLength: 2000 },
       { key: 'career', label: '경력 요약', type: 'textarea', placeholder: '경력 연차, 주요 경험 등', maxLength: 2000 },
@@ -57,7 +52,6 @@ export const PROFILE_SECTIONS: SectionDef[] = [
   {
     id: 'about',
     title: '희망 직무 · 소개',
-    icon: Target,
     fields: [
       { key: 'desiredJob', label: '희망 직무', type: 'text', placeholder: '예: 백엔드 개발자', maxLength: 255 },
       { key: 'introduction', label: '자기소개', type: 'textarea', placeholder: '나를 소개하는 글', maxLength: 2000 },
