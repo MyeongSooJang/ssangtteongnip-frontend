@@ -13,6 +13,7 @@ UI를 바꾸는 작업이 끝났을 때, 그리고 화면이 바뀌는 PR을 만
 
 1. 개발 서버를 켠다 (`npm run dev -- --host 127.0.0.1`). 이미 켜져 있으면 재사용한다.
 2. 프로젝트 루트에 `mock-preview.html`과 `src/mock-preview.tsx`를 임시로 만든다.
+   - `mock-preview.html`에는 `index.html`의 글꼴(Pretendard) `<link>`를 그대로 넣는다. 빠뜨리면 시스템 기본 글꼴로 보여 실제 화면과 달라진다.
    - `apiClient.defaults.adapter`를 바꿔 API 응답을 메모리의 가짜 데이터로 대신한다.
    - `localStorage`에 `sub`가 들어 있는 가짜 토큰(`ssangtteongnip.accessToken`)을 넣어 로그인된 상태로 만든다.
    - 실제 `App`을 `MemoryRouter`(시작 경로는 확인할 화면)로 렌더링한다. 컴포넌트를 따로 떼어 그리지 않아야 실제 연결 로직까지 확인된다.

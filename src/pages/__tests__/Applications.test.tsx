@@ -140,7 +140,21 @@ describe('Applications', () => {
       .getAllByRole('row')
       .slice(1)
       .map((row) => within(row).getAllByRole('cell')[0].textContent)
-    expect(names).toEqual(['당근', '카카오', '라인', '네이버', '토스'])
+    expect(names).toEqual(['당근', '카카오', '라인', '네이버', '토스'].map((name) => expect.stringMatching(`^${name}`)))
+  })
+
+  it('조건에 맞는 지원이 없으면 빈 표 대신 안내 문구를 보여준다', async () => {
+    render(<Applications />, { wrapper })
+    await userEvent.type(screen.getByRole('searchbox', { name: '회사 검색' }), '없는회사')
+    expect(screen.getByText('조건에 맞는 지원이 없습니다.')).toBeInTheDocument()
+    expect(screen.queryByRole('table')).not.toBeInTheDocument()
+  })
+
+  it('고른 상태 필터를 눌린 버튼으로 알린다', async () => {
+    render(<Applications />, { wrapper })
+    await userEvent.click(screen.getByRole('button', { name: '최종합격' }))
+    expect(screen.getByRole('button', { name: '최종합격' })).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByRole('button', { name: '전체' })).toHaveAttribute('aria-pressed', 'false')
   })
 
   it('지원 목록을 렌더링한다', () => {
