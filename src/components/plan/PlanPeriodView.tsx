@@ -2,9 +2,8 @@ import { useMemo, useState } from 'react'
 import { usePlans } from '@/hooks/usePlans'
 import { formatDayHeading, formatMinutes } from '@/lib/studyLog'
 import { groupPlansByDate, periodRange, summarizePlans } from '@/lib/plan'
-import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
-import { cardClass } from '@/components/studylog/cardClass'
+import { SectionCard } from '@/components/ui/section-card'
 import PlanRow from './PlanRow'
 
 const KINDS = [
@@ -22,30 +21,29 @@ export default function PlanPeriodView({ today }: { today: string }) {
   const days = groupPlansByDate(plans)
 
   return (
-    <section aria-labelledby="plan-period-heading" className={cn(cardClass, 'sm:p-5')}>
-      <header className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <h2 id="plan-period-heading" className="text-base font-semibold text-ink-900">지난 계획</h2>
-        <div role="group" aria-label="기간" className="flex rounded-md bg-surface p-0.5">
+    <SectionCard
+      title="지난 계획"
+      aside={
+        <div role="group" aria-label="기간" className="flex gap-1">
           {KINDS.map(item => (
-            <button
+            <Button
               key={item.value}
               type="button"
+              variant="ghost"
+              size="sm"
               aria-pressed={kind === item.value}
               onClick={() => setKind(item.value)}
-              className={cn(
-                'rounded px-3 py-1.5 text-sm transition-colors duration-150',
-                kind === item.value ? 'bg-white font-medium text-ink-900 shadow-[0_1px_2px_rgba(16,24,40,0.08)]' : 'text-ink-600 hover:text-ink-900',
-              )}
+              className={kind === item.value ? 'bg-brand-100 text-brand-700 hover:bg-brand-100 hover:text-brand-700' : 'text-ink-600'}
             >
               {item.label}
-            </button>
+            </Button>
           ))}
         </div>
-      </header>
-
+      }
+    >
       {isLoading ? (
         <div role="status" aria-label="지난 계획 불러오는 중" className="space-y-3">
-          {[0, 1, 2].map(i => <div key={i} className="h-12 animate-pulse rounded-lg bg-surface" />)}
+          {[0, 1, 2].map(i => <div key={i} className="h-12 animate-pulse rounded-md bg-surface" />)}
         </div>
       ) : isError ? (
         <div role="alert" className="flex items-center justify-between gap-3 text-sm text-danger">
@@ -67,8 +65,8 @@ export default function PlanPeriodView({ today }: { today: string }) {
           <div className="divide-y divide-line">
             {days.map(day => (
               <section key={day.date} aria-labelledby={`plan-day-${day.date}`} className="py-4 first:pt-0 last:pb-0">
-                <h3 id={`plan-day-${day.date}`} className="mb-2 text-sm font-semibold text-ink-900">{formatDayHeading(day.date)}</h3>
-                <ul className="divide-y divide-line/60">
+                <h3 id={`plan-day-${day.date}`} className="mb-2 text-sm font-medium text-ink-600">{formatDayHeading(day.date)}</h3>
+                <ul className="divide-y divide-line">
                   {day.plans.map(plan => <PlanRow key={plan.id} plan={plan} today={today} />)}
                 </ul>
               </section>
@@ -76,6 +74,6 @@ export default function PlanPeriodView({ today }: { today: string }) {
           </div>
         </>
       )}
-    </section>
+    </SectionCard>
   )
 }

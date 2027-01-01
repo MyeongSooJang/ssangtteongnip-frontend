@@ -3,7 +3,6 @@ import type { MissReason, Plan } from '@/api/types'
 import { useReflectPlan } from '@/hooks/usePlans'
 import { getErrorMessage } from '@/lib/errors'
 import { ACTUAL_MINUTES_ERROR, MAX_MINUTES, MISS_REASON_LABELS, isValidActualMinutes } from '@/lib/plan'
-import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 
@@ -39,35 +38,34 @@ export default function ReflectionPanel({ plan }: { plan: Plan }) {
 
   return (
     <section aria-label="회고" className="space-y-3">
-      <h4 className="text-sm font-semibold text-ink-900">회고</h4>
+      <h4 className="text-sm font-medium text-ink-900">회고</h4>
 
       {failed && (
         <>
           <div role="group" aria-label="못한 이유" className="flex flex-wrap gap-2">
             {MISS_REASONS.map(value => (
-              <button
+              <Button
                 key={value}
                 type="button"
+                variant="outline"
+                size="sm"
                 aria-pressed={reason === value}
                 // 서버는 값이 없으면 "바꾸지 않음"으로 보므로 한 번 고른 이유는 지울 수 없고 다른 이유로 바꾸기만 한다.
                 onClick={() => setReason(value)}
-                className={cn(
-                  'rounded-md border px-3 py-1.5 text-sm transition-colors duration-150',
-                  reason === value ? 'border-brand-500 bg-brand-50 font-medium text-brand-700' : 'border-line text-ink-600 hover:bg-surface',
-                )}
+                className={reason === value ? 'border-brand-100 bg-brand-100 text-brand-700 hover:bg-brand-100 hover:text-brand-700' : 'text-ink-600'}
               >
                 {MISS_REASON_LABELS[value]}
-              </button>
+              </Button>
             ))}
           </div>
-          <label className="block max-w-[8rem] space-y-1 text-sm font-medium text-ink-900">
+          <label className="block max-w-[8rem] text-sm font-medium text-ink-900 [&>input]:mt-2">
             실제 시간(분)
             <Input type="number" min={0} max={MAX_MINUTES} inputMode="numeric" value={minutes} onChange={e => setMinutes(e.target.value)} className="tabular-nums" />
           </label>
         </>
       )}
 
-      <label className="block space-y-1 text-sm font-medium text-ink-900">
+      <label className="block text-sm font-medium text-ink-900 [&>input]:mt-2">
         메모 <span className="font-normal text-ink-600">(선택)</span>
         <Input maxLength={200} value={memo} onChange={e => setMemo(e.target.value)} />
       </label>

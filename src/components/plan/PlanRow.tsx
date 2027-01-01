@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ChevronDown, Pencil, Trash2 } from 'lucide-react'
+import { ChevronDown } from 'lucide-react'
 import type { Plan } from '@/api/types'
 import { useDeletePlan } from '@/hooks/usePlans'
 import { getErrorMessage } from '@/lib/errors'
@@ -35,8 +35,9 @@ export default function PlanRow({ plan, today, defaultOpen = false }: PlanRowPro
     ? formatMinutes(plan.actualMinutes)
     : `목표 ${formatMinutes(plan.estimatedMinutes)}`
 
+  // 완료 기준은 줄 제목 아래에 이미 보인다. 못함은 그 자리에 이유가 나오므로 여기서 보여준다.
   const details = [
-    ['완료 기준', plan.doneCriteria],
+    ['완료 기준', failed ? plan.doneCriteria : null],
     ['시간대', plan.timeSlot],
     ['장소', plan.place],
     ['첫 행동', plan.firstAction],
@@ -63,7 +64,7 @@ export default function PlanRow({ plan, today, defaultOpen = false }: PlanRowPro
       >
         <StatusMark status={plan.status} />
         <span className="min-w-0">
-          <span className={cn('block text-sm font-semibold', failed ? 'text-ink-600' : 'text-ink-900')}>
+          <span className={cn('block text-sm font-medium', failed ? 'text-ink-600' : 'text-ink-900')}>
             <span className="sr-only">{STATUS_LABELS[plan.status]}: </span>
             {plan.content}
           </span>
@@ -72,14 +73,14 @@ export default function PlanRow({ plan, today, defaultOpen = false }: PlanRowPro
               {plan.missReason ? `못한 이유: ${MISS_REASON_LABELS[plan.missReason]}` : '못한 이유를 남겨 두면 다음 계획에 도움이 됩니다.'}
             </span>
           ) : (
-            <span className="mt-0.5 block truncate text-sm text-ink-600">{plan.doneCriteria}</span>
+            <span className={cn('mt-0.5 block text-sm text-ink-600', open ? 'break-words' : 'truncate')}>{plan.doneCriteria}</span>
           )}
         </span>
         <span className="flex items-center gap-3 pt-0.5 text-xs text-ink-600">
           {plan.category && <span className="hidden sm:inline">{CATEGORY_LABELS[plan.category]}</span>}
           <span className="tabular-nums">{timeText}</span>
-          {(done || failed) && <span className="hidden font-medium text-ink-900 sm:inline">{STATUS_LABELS[plan.status]}</span>}
-          <ChevronDown size={16} strokeWidth={1.75} aria-hidden className={cn('transition-transform duration-150', open && 'rotate-180')} />
+          {(done || failed) && <span className="hidden sm:inline">{STATUS_LABELS[plan.status]}</span>}
+          <ChevronDown size={16} strokeWidth={1.75} aria-hidden className={cn('text-ink-400', 'transition-transform duration-150', open && 'rotate-180')} />
         </span>
       </button>
 
@@ -89,23 +90,24 @@ export default function PlanRow({ plan, today, defaultOpen = false }: PlanRowPro
             <PlanForm today={today} plan={plan} onDone={() => setEditing(false)} onCancel={() => setEditing(false)} />
           ) : (
             <>
-              <dl className="grid grid-cols-[4.5rem_minmax(0,1fr)] gap-x-4 gap-y-1 text-sm sm:grid-cols-[5rem_minmax(0,1fr)]">
-                {details.map(([label, value]) => (
-                  <div key={label} className="contents">
-                    <dt className="text-ink-600">{label}</dt>
-                    <dd className="break-words text-ink-900">{value}</dd>
-                  </div>
-                ))}
-              </dl>
+              {details.length > 0 && (
+                <dl className="grid grid-cols-[4.5rem_minmax(0,1fr)] gap-x-4 gap-y-1 text-sm sm:grid-cols-[5rem_minmax(0,1fr)]">
+                  {details.map(([label, value]) => (
+                    <div key={label} className="contents">
+                      <dt className="text-ink-600">{label}</dt>
+                      <dd className="break-words text-ink-900">{value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
 
               <EvidenceList plan={plan} today={today} />
               {canComplete(plan, today) && <CompletePanel plan={plan} />}
               {(done || failed) && <ReflectionPanel plan={plan} />}
 
               {isEditable(plan, today) && (
-                <div className="flex flex-wrap items-center gap-2">
-                  <Button type="button" variant="outline" size="sm" onClick={() => setEditing(true)}>
-                    <Pencil size={14} aria-hidden />
+                <div className="-ml-3 flex flex-wrap items-center gap-1">
+                  <Button type="button" variant="ghost" size="sm" onClick={() => setEditing(true)}>
                     수정
                   </Button>
                   {confirmingDelete ? (
@@ -115,8 +117,7 @@ export default function PlanRow({ plan, today, defaultOpen = false }: PlanRowPro
                       <Button type="button" variant="ghost" size="sm" onClick={() => setConfirmingDelete(false)}>취소</Button>
                     </>
                   ) : (
-                    <Button type="button" variant="ghost" size="sm" onClick={() => setConfirmingDelete(true)}>
-                      <Trash2 size={14} aria-hidden />
+                    <Button type="button" variant="ghost" size="sm" className="text-danger hover:text-danger" onClick={() => setConfirmingDelete(true)}>
                       삭제
                     </Button>
                   )}

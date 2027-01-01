@@ -76,23 +76,23 @@ export default function EvidenceList({ plan, today }: { plan: Plan; today: strin
     }
   }
 
-  const linkClass = 'min-w-0 flex-1 truncate text-left text-brand-600 underline underline-offset-2 hover:text-brand-700'
+  const linkClass = 'min-w-0 flex-1 truncate text-left font-medium text-brand-700 hover:underline'
 
   return (
     <section aria-label="결과물" className="space-y-2">
-      <h4 className="text-sm font-semibold text-ink-900">
+      <h4 className="text-sm font-medium text-ink-900">
         결과물 <span className="font-normal tabular-nums text-ink-600">{plan.evidences.length}/{MAX_EVIDENCES}</span>
       </h4>
 
       {plan.evidences.length === 0 ? (
         <p className="text-sm text-ink-600">{addable ? '링크나 파일을 붙여 두면 완료할 수 있습니다.' : '붙인 결과물이 없습니다.'}</p>
       ) : (
-        <ul className="divide-y divide-line rounded-lg border border-line">
+        <ul className="divide-y divide-line rounded-md border border-line">
           {plan.evidences.map(evidence => (
             <li key={evidence.id} className="flex items-center gap-2 px-3 py-2 text-sm">
               {evidence.type === 'URL'
-                ? <Link2 size={15} strokeWidth={1.75} aria-hidden className="shrink-0 text-ink-600" />
-                : <FileText size={15} strokeWidth={1.75} aria-hidden className="shrink-0 text-ink-600" />}
+                ? <Link2 size={16} aria-hidden className="shrink-0 text-ink-400" />
+                : <FileText size={16} aria-hidden className="shrink-0 text-ink-400" />}
               {evidence.type === 'URL' && evidence.url ? (
                 <a href={evidence.url} target="_blank" rel="noopener noreferrer" className={linkClass}>{evidence.url}</a>
               ) : (

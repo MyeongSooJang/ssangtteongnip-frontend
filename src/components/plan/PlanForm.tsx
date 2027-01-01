@@ -58,25 +58,24 @@ export default function PlanForm({ today, plan, defaultDate, onDone, onCancel }:
     }
   }
 
-  const labelClass = 'block space-y-1 text-sm font-medium text-ink-900'
+  const labelClass = 'block text-sm font-medium text-ink-900 [&>input]:mt-2'
 
   return (
-    <form onSubmit={e => void submit(e)} aria-label={plan ? '계획 수정' : '계획 추가'} className="space-y-3">
+    <form onSubmit={e => void submit(e)} aria-label={plan ? '계획 수정' : '계획 추가'} className="space-y-4">
       {!plan && !defaultDate && (
         <div role="group" aria-label="계획 날짜" className="flex gap-2">
           {planDateOptions(today).map((date, index) => (
-            <button
+            <Button
               key={date}
               type="button"
+              variant="outline"
+              size="sm"
               aria-pressed={planDate === date}
               onClick={() => setPlanDate(date)}
-              className={cn(
-                'rounded-md border px-3 py-1.5 text-sm transition-colors duration-150',
-                planDate === date ? 'border-brand-500 bg-brand-50 font-medium text-brand-700' : 'border-line text-ink-600 hover:bg-surface',
-              )}
+              className={planDate === date ? 'border-brand-100 bg-brand-100 text-brand-700 hover:bg-brand-100 hover:text-brand-700' : 'text-ink-600'}
             >
-              {index === 0 ? '오늘' : '내일'} <span className="text-xs text-ink-600">{monthDayLabel(date)}</span>
-            </button>
+              {index === 0 ? '오늘' : '내일'} {monthDayLabel(date)}
+            </Button>
           ))}
         </div>
       )}
@@ -99,28 +98,27 @@ export default function PlanForm({ today, plan, defaultDate, onDone, onCancel }:
           type="button"
           aria-expanded={moreOpen}
           onClick={() => setMoreOpen(open => !open)}
-          className="text-sm font-medium text-brand-600 hover:text-brand-700"
+          className="text-sm font-medium text-brand-700 hover:underline"
         >
           {moreOpen ? '접기' : '카테고리·시간대 더 적기'}
         </button>
       </div>
 
       {moreOpen && (
-        <div className="space-y-3">
+        <div className="space-y-4">
           <div role="group" aria-label="카테고리" className="flex flex-wrap gap-2">
             {CATEGORIES.map(value => (
-              <button
+              <Button
                 key={value}
                 type="button"
+                variant="outline"
+                size="sm"
                 aria-pressed={category === value}
                 onClick={() => setCategory(category === value ? null : value)}
-                className={cn(
-                  'rounded-md border px-3 py-1.5 text-sm transition-colors duration-150',
-                  category === value ? 'border-brand-500 bg-brand-50 font-medium text-brand-700' : 'border-line text-ink-600 hover:bg-surface',
-                )}
+                className={category === value ? 'border-brand-100 bg-brand-100 text-brand-700 hover:bg-brand-100 hover:text-brand-700' : 'text-ink-600'}
               >
                 {CATEGORY_LABELS[value]}
-              </button>
+              </Button>
             ))}
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
@@ -143,8 +141,8 @@ export default function PlanForm({ today, plan, defaultDate, onDone, onCancel }:
       {error && <p role="alert" className="text-sm text-danger">{error}</p>}
 
       <div className="flex gap-2">
-        <Button type="submit" variant="brand" disabled={pending}>{plan ? '수정 저장' : '계획 추가'}</Button>
-        {onCancel && <Button type="button" variant="outline" onClick={onCancel}>취소</Button>}
+        <Button type="submit" variant={plan ? 'outline' : 'brand'} disabled={pending}>{plan ? '수정 저장' : '계획 추가'}</Button>
+        {onCancel && <Button type="button" variant="ghost" onClick={onCancel}>취소</Button>}
       </div>
     </form>
   )

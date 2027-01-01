@@ -26,19 +26,19 @@ export default function CompletePanel({ plan }: { plan: Plan }) {
   }
 
   return (
-    <section aria-label="완료하기" className="space-y-3 rounded-lg bg-surface p-3">
+    <section aria-label="완료하기" className="space-y-4 rounded-md bg-surface p-4">
       <div className="grid gap-3 sm:grid-cols-[8rem_1fr]">
-        <label className="space-y-1 text-sm font-medium text-ink-900">
+        <label className="text-sm font-medium text-ink-900 [&>input]:mt-2">
           실제 걸린 시간(분)
           <Input type="number" min={0} max={MAX_MINUTES} inputMode="numeric" value={minutes} onChange={e => setMinutes(e.target.value)} className="tabular-nums" />
         </label>
-        <label className="space-y-1 text-sm font-medium text-ink-900">
+        <label className="text-sm font-medium text-ink-900 [&>input]:mt-2">
           메모 <span className="font-normal text-ink-600">(선택)</span>
           <Input maxLength={200} value={memo} onChange={e => setMemo(e.target.value)} />
         </label>
       </div>
       <div className="flex flex-wrap items-center gap-3">
-        <Button type="button" variant="brand" disabled={!hasEvidence || complete.isPending} onClick={() => void submit()}>
+        <Button type="button" variant="outline" disabled={!hasEvidence || complete.isPending} onClick={() => void submit()}>
           완료로 표시
         </Button>
         {!hasEvidence && <span className="text-sm text-ink-600">완료하려면 결과물이 1개 이상 필요합니다.</span>}
