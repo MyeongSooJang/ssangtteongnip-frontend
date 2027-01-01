@@ -1,4 +1,4 @@
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import DashboardCard from '@/components/dashboard/DashboardCard'
 import JobSiteRateRow from '@/components/dashboard/JobSiteRateRow'
 import { sumDocumentPasses } from '@/lib/jobSiteStats'
 import type { JobSiteStat } from '@/api/types'
@@ -11,14 +11,9 @@ export default function DocumentPassRate({ stats }: Props) {
   const total = sumDocumentPasses(stats)
 
   return (
-    <Card className="border-slate-200 shadow-sm">
-      <CardHeader className="pb-3">
-        <CardTitle className="text-base font-semibold text-slate-700">서류 합격률</CardTitle>
-        <p className="text-xs text-slate-400">서류 합격한 지원 건 ÷ 전체 지원 건</p>
-      </CardHeader>
-      <CardContent>
+    <DashboardCard title="서류 합격률" description="서류 합격한 지원 건 ÷ 전체 지원 건">
         {total.applicationCount === 0 ? (
-          <p className="py-2 text-sm text-slate-400">지원 내역이 없습니다.</p>
+          <p className="text-sm text-ink-600">지원 내역이 없습니다.</p>
         ) : (
           <ul>
             <JobSiteRateRow
@@ -30,7 +25,6 @@ export default function DocumentPassRate({ stats }: Props) {
             />
           </ul>
         )}
-      </CardContent>
-    </Card>
+    </DashboardCard>
   )
 }
