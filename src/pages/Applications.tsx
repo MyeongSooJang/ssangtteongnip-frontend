@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Card } from '@/components/ui/card'
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { ACTION_LABELS, NEXT_STATUSES, STATUS_LABELS } from '@/lib/status'
@@ -24,57 +24,57 @@ import { resumeViewLabel } from '@/lib/application'
 import { SearchInput } from '@/components/ui/search-input'
 import { Pagination } from '@/components/ui/pagination'
 import { clampPage, paginate, totalPages } from '@/lib/pagination'
+import { cn } from '@/lib/utils'
 import type { ApplicationStatus, JobSite } from '@/api/types'
 
+// 불합격은 오류가 아니라 끝난 상태이므로 빨강 대신 회색으로 둔다.
 const STATUS_COLORS: Record<ApplicationStatus, string> = {
-  RESUME_SUBMITTED: 'bg-slate-100 text-slate-700',
-  INTERVIEW: 'bg-brand-100 text-brand-700',
-  ACCEPTED: 'bg-success-soft text-success-strong',
-  REJECTED: 'bg-red-100 text-red-700',
+  RESUME_SUBMITTED: 'border-line bg-white text-ink-900',
+  INTERVIEW: 'border-transparent bg-brand-100 text-brand-700',
+  ACCEPTED: 'border-transparent bg-success-soft text-success-strong',
+  REJECTED: 'border-transparent bg-surface text-ink-600',
 }
 
-function StatusCell({
+function StatusBadge({ status, isAutoRejected }: { status: ApplicationStatus; isAutoRejected: boolean }) {
+  return (
+    <div className="flex items-center gap-2 whitespace-nowrap">
+      <span className={cn('rounded-full border px-2 py-1 text-xs font-medium', STATUS_COLORS[status])}>
+        {STATUS_LABELS[status]}
+      </span>
+      {isAutoRejected && (
+        <span title="공고 마감일 + 1달이 지나 자동으로 불합격 처리되었습니다" className="text-xs text-ink-600">
+          자동
+        </span>
+      )}
+    </div>
+  )
+}
+
+function StatusActions({
   id,
   status,
-  isAutoRejected,
   onPassed,
 }: {
   id: number
   status: ApplicationStatus
-  isAutoRejected: boolean
   onPassed: () => void
 }) {
   const { mutate: updateStatus, isPending } = useUpdateApplicationStatus(id)
-  const nextStatuses = NEXT_STATUSES[status]
 
   return (
-    <div className="flex flex-col items-center gap-2 whitespace-nowrap">
-      <span className={`px-2 py-1 rounded-full text-xs font-medium whitespace-nowrap ${STATUS_COLORS[status]}`}>
-        {STATUS_LABELS[status]}
-      </span>
-      {isAutoRejected && (
-        <span
-          title="공고 마감일 + 1달이 지나 자동으로 불합격 처리되었습니다"
-          className="px-2 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-500"
+    <div className="flex flex-col items-end whitespace-nowrap sm:flex-row sm:justify-end">
+      {NEXT_STATUSES[status].map((s) => (
+        <Button
+          key={s}
+          variant="ghost"
+          size="sm"
+          className={s === 'REJECTED' ? 'text-ink-600' : 'text-brand-700 hover:text-brand-700'}
+          disabled={isPending}
+          onClick={() => (s === 'INTERVIEW' ? onPassed() : updateStatus(s))}
         >
-          자동
-        </span>
-      )}
-      {nextStatuses.length > 0 && (
-        <div className="flex items-center gap-2">
-          {nextStatuses.map((s) => (
-            <Button
-              key={s}
-              variant={s === 'REJECTED' ? 'destructive' : 'outline'}
-              size="sm"
-              disabled={isPending}
-              onClick={() => (s === 'INTERVIEW' ? onPassed() : updateStatus(s))}
-            >
-              {ACTION_LABELS[s]}
-            </Button>
-          ))}
-        </div>
-      )}
+          {ACTION_LABELS[s]}
+        </Button>
+      ))}
     </div>
   )
 }
@@ -88,6 +88,9 @@ const FILTER_OPTIONS: Array<ApplicationStatus | 'ALL'> = [
 ]
 
 const PAGE_SIZE = 10
+
+const WIDE_ONLY = 'hidden whitespace-nowrap text-ink-600 lg:table-cell'
+const WIDEST_ONLY = 'hidden whitespace-nowrap text-ink-600 xl:table-cell'
 
 const EMPTY_FORM = { position: '', appliedDate: '', jobSite: '' as JobSite | '', deadline: '' }
 
@@ -121,6 +124,8 @@ export default function Applications() {
   const pageCount = totalPages(filtered.length, PAGE_SIZE)
   const currentPage = clampPage(page, pageCount)
   const visible = paginate(filtered, currentPage, PAGE_SIZE)
+
+  const siteFilterLabel = JOB_SITE_FILTER_OPTIONS.find((o) => o.value === siteFilter)?.label
 
   // 필터·검색어가 바뀌면 결과의 처음부터 보여준다.
   const resetPage = () => setPage(1)
@@ -167,16 +172,16 @@ export default function Applications() {
     if (!isOpen) resetForm()
   }
 
-  if (isLoading) return <div className="text-slate-500">불러오는 중...</div>
-  if (isError) return <div className="text-red-500 p-4">데이터를 불러오지 못했습니다.</div>
+  if (isLoading) return <div className="text-sm text-ink-600">불러오는 중...</div>
+  if (isError) return <div className="text-sm text-danger">데이터를 불러오지 못했습니다.</div>
 
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-slate-800">지원 현황</h1>
+        <h1 className="text-2xl font-bold text-ink-900">지원 현황</h1>
         <Dialog open={open} onOpenChange={handleDialogChange}>
           <DialogTrigger asChild>
-            <Button>지원 등록</Button>
+            <Button variant="brand">지원 등록</Button>
           </DialogTrigger>
           <DialogContent>
             <DialogHeader>
@@ -234,10 +239,11 @@ export default function Applications() {
                 />
               </div>
               {submitError && (
-                <p className="text-sm text-red-500">회사를 등록하지 못했습니다. 잠시 후 다시 시도해 주세요.</p>
+                <p className="text-sm text-danger">회사를 등록하지 못했습니다. 잠시 후 다시 시도해 주세요.</p>
               )}
               <Button
                 type="submit"
+                variant="brand"
                 disabled={isPending || resolving || !company || !form.jobSite}
                 className="w-full"
               >
@@ -248,40 +254,30 @@ export default function Applications() {
         </Dialog>
       </div>
 
-      <SearchInput
-        label="회사 검색"
-        placeholder="회사명으로 검색"
-        value={query}
-        onChange={(v) => {
-          setQuery(v)
-          resetPage()
-        }}
-      />
-
-      <div className="flex items-center justify-between gap-4 flex-wrap">
-        <div className="flex gap-2 flex-wrap">
-          {FILTER_OPTIONS.map((s) => (
-            <Button
-              key={s}
-              variant={filter === s ? 'default' : 'outline'}
-              size="sm"
-              onClick={() => {
-                setFilter(s)
+      <div className="space-y-3">
+        <div className="flex flex-col gap-3 sm:flex-row">
+          <div className="flex-1">
+            <SearchInput
+              label="회사 검색"
+              placeholder="회사명으로 검색"
+              className="h-10 rounded-md"
+              value={query}
+              onChange={(v) => {
+                setQuery(v)
                 resetPage()
               }}
-            >
-              {s === 'ALL' ? '전체' : STATUS_LABELS[s]}
-            </Button>
-          ))}
-        </div>
-        <div className="flex items-center gap-2">
-          <span className="text-sm text-slate-500">지원 사이트</span>
-          <Select value={siteFilter} onValueChange={(v) => {
+            />
+          </div>
+          <Select
+            value={siteFilter}
+            onValueChange={(v) => {
               setSiteFilter(v as JobSiteFilter)
               resetPage()
-            }}>
-            <SelectTrigger aria-label="지원 사이트 필터" className="w-40">
-              <SelectValue />
+            }}
+          >
+            <SelectTrigger aria-label="지원 사이트 필터" className="border-line bg-white sm:w-44">
+              {/* 라벨을 따로 두지 않으므로 고르기 전에는 무엇을 고르는 칸인지 보여준다. */}
+              <SelectValue>{siteFilter === 'ALL' ? '모든 지원 사이트' : siteFilterLabel}</SelectValue>
             </SelectTrigger>
             <SelectContent>
               {JOB_SITE_FILTER_OPTIONS.map((o) => (
@@ -292,62 +288,85 @@ export default function Applications() {
             </SelectContent>
           </Select>
         </div>
+        <div className="flex flex-wrap gap-1">
+          {FILTER_OPTIONS.map((s) => (
+            <Button
+              key={s}
+              variant="ghost"
+              size="sm"
+              aria-pressed={filter === s}
+              className={
+                filter === s
+                  ? 'bg-brand-100 text-brand-700 hover:bg-brand-100 hover:text-brand-700'
+                  : 'text-ink-600'
+              }
+              onClick={() => {
+                setFilter(s)
+                resetPage()
+              }}
+            >
+              {s === 'ALL' ? '전체' : STATUS_LABELS[s]}
+            </Button>
+          ))}
+        </div>
       </div>
 
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-base">
-            {filtered.length}건
-            {siteFilter !== 'ALL' &&
-              ` · ${JOB_SITE_FILTER_OPTIONS.find((o) => o.value === siteFilter)?.label}`}
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <Table className="min-w-[860px] [&_th]:text-center [&_td]:text-center">
-            <TableHeader>
-              <TableRow>
-                <TableHead>회사</TableHead>
-                <TableHead>직무</TableHead>
-                <TableHead>지원 사이트</TableHead>
-                <TableHead>상태</TableHead>
-                <TableHead>지원일</TableHead>
-                <TableHead>마감일</TableHead>
-                <TableHead>열람</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {visible.map((a) => (
-                <TableRow key={a.id} className="cursor-pointer hover:bg-slate-50">
-                  <TableCell className="whitespace-nowrap">
-                    <Link
-                      to={`/applications/${a.id}`}
-                      className="font-medium hover:underline"
-                    >
-                      {a.company.name}
-                    </Link>
-                  </TableCell>
-                  <TableCell>{a.position}</TableCell>
-                  <TableCell className="whitespace-nowrap">{jobSiteLabel(a.jobSite)}</TableCell>
-                  <TableCell className="whitespace-nowrap">
-                    <StatusCell
-                      id={a.id}
-                      status={a.status}
-                      isAutoRejected={!!a.autoRejectedAt}
-                      onPassed={() => setPassed({ id: a.id, companyName: a.company.name })}
-                    />
-                  </TableCell>
-                  <TableCell className="whitespace-nowrap">{a.appliedDate}</TableCell>
-                  <TableCell className="whitespace-nowrap">{a.deadline ?? '-'}</TableCell>
-                  <TableCell className="whitespace-nowrap">{resumeViewLabel(a.resumeView)}</TableCell>
+      <div className="space-y-3">
+        <p className="text-sm text-ink-600">
+          {filtered.length}건{siteFilter !== 'ALL' && ` · ${siteFilterLabel}`}
+        </p>
+        <Card className="overflow-hidden rounded-xl border-line shadow-none">
+          {filtered.length === 0 ? (
+            <p className="p-6 text-sm text-ink-600">
+              {applications.length === 0 ? '아직 등록한 지원이 없습니다.' : '조건에 맞는 지원이 없습니다.'}
+            </p>
+          ) : (
+            <Table>
+              <TableHeader>
+                <TableRow className="border-line hover:bg-transparent">
+                  <TableHead>회사</TableHead>
+                  <TableHead>상태</TableHead>
+                  {/* 좁은 화면에서 숨기는 열은 모두 지원 상세에서 볼 수 있다. */}
+                  <TableHead className={WIDE_ONLY}>지원 사이트</TableHead>
+                  <TableHead className={WIDE_ONLY}>지원일</TableHead>
+                  <TableHead className={WIDE_ONLY}>마감일</TableHead>
+                  <TableHead className={WIDEST_ONLY}>열람</TableHead>
+                  <TableHead>
+                    <span className="sr-only">상태 변경</span>
+                  </TableHead>
                 </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-          <div className="mt-4">
-            <Pagination page={currentPage} totalPages={pageCount} onChange={setPage} />
-          </div>
-        </CardContent>
-      </Card>
+              </TableHeader>
+              <TableBody>
+                {visible.map((a) => (
+                  <TableRow key={a.id} className="border-line hover:bg-surface/50">
+                    <TableCell>
+                      <Link to={`/applications/${a.id}`} className="group block">
+                        <span className="block font-medium text-ink-900 group-hover:underline">{a.company.name}</span>
+                        <span className="block text-ink-600">{a.position}</span>
+                      </Link>
+                    </TableCell>
+                    <TableCell>
+                      <StatusBadge status={a.status} isAutoRejected={!!a.autoRejectedAt} />
+                    </TableCell>
+                    <TableCell className={WIDE_ONLY}>{jobSiteLabel(a.jobSite)}</TableCell>
+                    <TableCell className={WIDE_ONLY}>{a.appliedDate}</TableCell>
+                    <TableCell className={WIDE_ONLY}>{a.deadline ?? '-'}</TableCell>
+                    <TableCell className={WIDEST_ONLY}>{resumeViewLabel(a.resumeView)}</TableCell>
+                    <TableCell className="py-2 pl-0 pr-2">
+                      <StatusActions
+                        id={a.id}
+                        status={a.status}
+                        onPassed={() => setPassed({ id: a.id, companyName: a.company.name })}
+                      />
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          )}
+        </Card>
+        <Pagination page={currentPage} totalPages={pageCount} onChange={setPage} />
+      </div>
 
       {passed && (
         <PassScheduleDialog
