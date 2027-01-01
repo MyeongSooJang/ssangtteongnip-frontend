@@ -327,7 +327,7 @@ export default function Applications() {
                   <TableHead>회사</TableHead>
                   <TableHead>상태</TableHead>
                   {/* 좁은 화면에서 숨기는 열은 모두 지원 상세에서 볼 수 있다. */}
-                  <TableHead className={WIDE_ONLY}>지원 사이트</TableHead>
+                  <TableHead className={WIDEST_ONLY}>지원 사이트</TableHead>
                   <TableHead className={WIDE_ONLY}>지원일</TableHead>
                   <TableHead className={WIDE_ONLY}>마감일</TableHead>
                   <TableHead className={WIDEST_ONLY}>열람</TableHead>
@@ -340,7 +340,7 @@ export default function Applications() {
                 {visible.map((a) => (
                   <TableRow key={a.id} className="border-line hover:bg-surface/50">
                     <TableCell>
-                      <Link to={`/applications/${a.id}`} className="group block">
+                      <Link to={`/applications/${a.id}`} className="group block break-keep">
                         <span className="block font-medium text-ink-900 group-hover:underline">{a.company.name}</span>
                         <span className="block text-ink-600">{a.position}</span>
                       </Link>
@@ -348,7 +348,7 @@ export default function Applications() {
                     <TableCell>
                       <StatusBadge status={a.status} isAutoRejected={!!a.autoRejectedAt} />
                     </TableCell>
-                    <TableCell className={WIDE_ONLY}>{jobSiteLabel(a.jobSite)}</TableCell>
+                    <TableCell className={WIDEST_ONLY}>{jobSiteLabel(a.jobSite)}</TableCell>
                     <TableCell className={WIDE_ONLY}>{a.appliedDate}</TableCell>
                     <TableCell className={WIDE_ONLY}>{a.deadline ?? '-'}</TableCell>
                     <TableCell className={WIDEST_ONLY}>{resumeViewLabel(a.resumeView)}</TableCell>
