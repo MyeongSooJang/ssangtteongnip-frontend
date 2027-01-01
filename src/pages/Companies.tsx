@@ -9,7 +9,8 @@ import {
 } from '@/components/ui/dialog'
 import { SearchInput } from '@/components/ui/search-input'
 import { Pagination } from '@/components/ui/pagination'
-import CompanyCard from '@/components/companies/CompanyCard'
+import { Card } from '@/components/ui/card'
+import CompanyRow from '@/components/companies/CompanyRow'
 import { filterCompanies } from '@/lib/companySearch'
 import { clampPage, paginate, totalPages } from '@/lib/pagination'
 
@@ -52,26 +53,26 @@ export default function Companies() {
     }
   }
 
-  if (isLoading) return <div className="text-slate-500">불러오는 중...</div>
-  if (isError) return <div className="text-red-500 p-4">데이터를 불러오지 못했습니다.</div>
+  if (isLoading) return <div className="text-sm text-ink-600">불러오는 중...</div>
+  if (isError) return <div className="text-sm text-danger">데이터를 불러오지 못했습니다.</div>
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <div>
+      <div className="flex items-center justify-between gap-3">
+        <div className="break-keep">
           <h1 className="text-2xl font-bold text-ink-900">회사</h1>
           <p className="mt-1 text-sm text-ink-600">회사를 선택해 면접 후기를 확인해 보세요.</p>
         </div>
         <Dialog open={open} onOpenChange={handleDialogChange}>
           <DialogTrigger asChild>
-            <Button>회사 등록</Button>
+            <Button variant="brand">회사 등록</Button>
           </DialogTrigger>
           <DialogContent>
             <DialogHeader>
               <DialogTitle>회사 등록</DialogTitle>
             </DialogHeader>
             <form onSubmit={handleSubmit} className="space-y-4">
-              <div>
+              <div className="space-y-2">
                 <Label htmlFor="name">회사명 *</Label>
                 <Input
                   id="name"
@@ -80,7 +81,7 @@ export default function Companies() {
                   required
                 />
               </div>
-              <div>
+              <div className="space-y-2">
                 <Label htmlFor="industry">업종</Label>
                 <Input
                   id="industry"
@@ -88,7 +89,7 @@ export default function Companies() {
                   onChange={e => setForm(f => ({ ...f, industry: e.target.value }))}
                 />
               </div>
-              <div>
+              <div className="space-y-2">
                 <Label htmlFor="website">홈페이지</Label>
                 <Input
                   id="website"
@@ -97,13 +98,13 @@ export default function Companies() {
                 />
               </div>
               {error && (
-                <p className="text-sm text-red-500">
+                <p className="text-sm text-danger">
                   {isAxiosError(error) && error.response?.status === 409
                     ? '이미 등록된 회사입니다.'
                     : '회사를 등록하지 못했습니다.'}
                 </p>
               )}
-              <Button type="submit" disabled={isPending} className="w-full">
+              <Button type="submit" variant="brand" disabled={isPending} className="w-full">
                 {isPending ? '등록 중...' : '등록'}
               </Button>
             </form>
@@ -113,30 +114,35 @@ export default function Companies() {
 
       <SearchInput
         label="회사 검색"
+        className="h-10 rounded-md"
         value={query}
         onChange={handleQueryChange}
         placeholder="회사명 또는 업종으로 검색"
       />
 
-      {companies.length === 0 ? (
-        <p className="py-16 text-center text-sm text-ink-400">등록된 회사가 없습니다.</p>
-      ) : filtered.length === 0 ? (
-        <p className="py-16 text-center text-sm text-ink-400">
-          &lsquo;{query.trim()}&rsquo;에 대한 검색 결과가 없습니다.
-        </p>
-      ) : (
-        <>
-          <p className="text-sm text-ink-600">
-            총 <span className="font-semibold text-ink-900">{filtered.length}</span>개 회사
-          </p>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {visible.map(c => (
-              <CompanyCard key={c.id} company={c} />
-            ))}
-          </div>
-          <Pagination page={currentPage} totalPages={pageCount} onChange={setPage} />
-        </>
-      )}
+      <div className="space-y-3">
+        <p className="text-sm text-ink-600">{filtered.length}개 회사</p>
+        <Card className="overflow-hidden rounded-xl border-line shadow-none">
+          {filtered.length === 0 ? (
+            <p className="p-6 text-sm text-ink-600">
+              {companies.length === 0 ? (
+                '등록된 회사가 없습니다.'
+              ) : (
+                <>&lsquo;{query.trim()}&rsquo;에 대한 검색 결과가 없습니다.</>
+              )}
+            </p>
+          ) : (
+            <ul className="divide-y divide-line">
+              {visible.map(c => (
+                <li key={c.id}>
+                  <CompanyRow company={c} />
+                </li>
+              ))}
+            </ul>
+          )}
+        </Card>
+        <Pagination page={currentPage} totalPages={pageCount} onChange={setPage} />
+      </div>
     </div>
   )
 }

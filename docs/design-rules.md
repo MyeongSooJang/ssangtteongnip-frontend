@@ -11,6 +11,7 @@
 - [x] 대시보드 (`src/pages/Dashboard.tsx`)
 - [x] 지원 상세 (`src/pages/ApplicationDetail.tsx`)
 - [x] 일정 (`src/pages/Schedules.tsx`)
+- [x] 회사 목록, 회사 상세 (`src/pages/Companies.tsx`, `src/pages/CompanyDetail.tsx`)
 - [ ] 나머지 화면
 
 ## 1. 색
