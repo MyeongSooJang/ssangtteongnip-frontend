@@ -37,7 +37,7 @@ const STATUS_COLORS: Record<ApplicationStatus, string> = {
 
 function StatusBadge({ status, isAutoRejected }: { status: ApplicationStatus; isAutoRejected: boolean }) {
   return (
-    <div className="flex items-center gap-2 whitespace-nowrap">
+    <div className="flex flex-col items-center gap-1 whitespace-nowrap">
       <span className={cn('rounded-full border px-2 py-1 text-xs font-medium', STATUS_COLORS[status])}>
         {STATUS_LABELS[status]}
       </span>
@@ -62,7 +62,7 @@ function StatusActions({
   const { mutate: updateStatus, isPending } = useUpdateApplicationStatus(id)
 
   return (
-    <div className="flex flex-col items-end whitespace-nowrap sm:flex-row sm:justify-end">
+    <div className="flex flex-col items-center whitespace-nowrap sm:flex-row sm:justify-center">
       {NEXT_STATUSES[status].map((s) => (
         <Button
           key={s}
@@ -321,7 +321,7 @@ export default function Applications() {
               {applications.length === 0 ? '아직 등록한 지원이 없습니다.' : '조건에 맞는 지원이 없습니다.'}
             </p>
           ) : (
-            <Table>
+            <Table className="[&_td]:text-center [&_th]:text-center">
               <TableHeader>
                 <TableRow className="border-line hover:bg-transparent">
                   <TableHead>회사</TableHead>
@@ -352,7 +352,7 @@ export default function Applications() {
                     <TableCell className={WIDE_ONLY}>{a.appliedDate}</TableCell>
                     <TableCell className={WIDE_ONLY}>{a.deadline ?? '-'}</TableCell>
                     <TableCell className={WIDEST_ONLY}>{resumeViewLabel(a.resumeView)}</TableCell>
-                    <TableCell className="py-2 pl-0 pr-2">
+                    <TableCell className="px-2 py-2">
                       <StatusActions
                         id={a.id}
                         status={a.status}
