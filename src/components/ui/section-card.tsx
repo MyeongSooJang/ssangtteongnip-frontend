@@ -9,8 +9,8 @@ interface Props {
   children: ReactNode
 }
 
-// 대시보드 카드의 제목, 여백, 테두리를 한 곳에서 맞춘다.
-export default function DashboardCard({ title, description, aside, children }: Props) {
+// 제목이 있는 카드의 여백과 테두리를 한 곳에서 맞춘다.
+export function SectionCard({ title, description, aside, children }: Props) {
   return (
     <Card className="rounded-xl border-line p-6 shadow-none">
       <div className="flex items-baseline justify-between gap-3">
