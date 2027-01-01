@@ -22,7 +22,7 @@ export default function RatingStars({ value, size = 16, className }: RatingStars
         <Star
           key={n}
           size={size}
-          className={n <= filled ? 'fill-amber-400 text-amber-400' : 'text-slate-200'}
+          className={n <= filled ? 'fill-amber-400 text-amber-400' : 'text-line'}
         />
       ))}
     </div>
