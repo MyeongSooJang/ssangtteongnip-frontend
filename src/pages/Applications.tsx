@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useApplications, useCreateApplication, useUpdateApplicationStatus } from '@/hooks/useApplications'
+import StatusBadge from '@/components/applications/StatusBadge'
 import CompanyCombobox from '@/components/applications/CompanyCombobox'
 import { resolveCompanyId, type CompanySelection } from '@/lib/resolveCompany'
 import PassScheduleDialog from '@/components/schedules/PassScheduleDialog'
@@ -24,23 +25,12 @@ import { resumeViewLabel } from '@/lib/application'
 import { SearchInput } from '@/components/ui/search-input'
 import { Pagination } from '@/components/ui/pagination'
 import { clampPage, paginate, totalPages } from '@/lib/pagination'
-import { cn } from '@/lib/utils'
 import type { ApplicationStatus, JobSite } from '@/api/types'
 
-// 불합격은 오류가 아니라 끝난 상태이므로 빨강 대신 회색으로 둔다.
-const STATUS_COLORS: Record<ApplicationStatus, string> = {
-  RESUME_SUBMITTED: 'border-line bg-white text-ink-900',
-  INTERVIEW: 'border-transparent bg-brand-100 text-brand-700',
-  ACCEPTED: 'border-transparent bg-success-soft text-success-strong',
-  REJECTED: 'border-transparent bg-surface text-ink-600',
-}
-
-function StatusBadge({ status, isAutoRejected }: { status: ApplicationStatus; isAutoRejected: boolean }) {
+function StatusCell({ status, isAutoRejected }: { status: ApplicationStatus; isAutoRejected: boolean }) {
   return (
     <div className="flex flex-col items-center gap-1 whitespace-nowrap">
-      <span className={cn('rounded-full border px-2 py-1 text-xs font-medium', STATUS_COLORS[status])}>
-        {STATUS_LABELS[status]}
-      </span>
+      <StatusBadge status={status} />
       {isAutoRejected && (
         <span title="공고 마감일 + 1달이 지나 자동으로 불합격 처리되었습니다" className="text-xs text-ink-600">
           자동
@@ -344,7 +334,7 @@ export default function Applications() {
                       </Link>
                     </TableCell>
                     <TableCell>
-                      <StatusBadge status={a.status} isAutoRejected={!!a.autoRejectedAt} />
+                      <StatusCell status={a.status} isAutoRejected={!!a.autoRejectedAt} />
                     </TableCell>
                     <TableCell className={WIDEST_ONLY}>{jobSiteLabel(a.jobSite)}</TableCell>
                     <TableCell className={WIDE_ONLY}>{a.appliedDate}</TableCell>
