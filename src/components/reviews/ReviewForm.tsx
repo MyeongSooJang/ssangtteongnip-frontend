@@ -75,7 +75,7 @@ export default function ReviewForm({
 
       <div className="space-y-1.5">
         <label className="text-xs font-medium text-ink-600" htmlFor={`questions-${review.id}`}>
-          받은 질문 <span className="font-normal text-ink-400">(한 줄에 하나씩)</span>
+          받은 질문 <span className="font-normal">(한 줄에 하나씩)</span>
         </label>
         <Textarea
           id={`questions-${review.id}`}
@@ -98,8 +98,9 @@ export default function ReviewForm({
       />
 
       <div className="flex items-center justify-between gap-3">
-        <p className="text-xs text-ink-400">저장하면 회사 상세의 면접 후기에 익명으로 공개돼요.</p>
+        <p className="text-xs text-ink-600">저장하면 회사 상세의 면접 후기에 익명으로 공개돼요.</p>
         <Button
+          variant="outline"
           size="sm"
           disabled={isPending || unchanged || !content.trim() || rating === 0}
           onClick={() =>
