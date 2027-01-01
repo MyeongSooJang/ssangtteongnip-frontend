@@ -331,9 +331,7 @@ export default function Applications() {
                   <TableHead className={WIDE_ONLY}>지원일</TableHead>
                   <TableHead className={WIDE_ONLY}>마감일</TableHead>
                   <TableHead className={WIDEST_ONLY}>열람</TableHead>
-                  <TableHead>
-                    <span className="sr-only">상태 변경</span>
-                  </TableHead>
+                  <TableHead className="whitespace-nowrap px-2">상태 변경</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
