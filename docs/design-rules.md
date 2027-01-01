@@ -8,6 +8,7 @@
 화면 하나씩 적용한다. 적용하지 않은 화면을 다른 작업 중에 함께 고치지 않는다.
 
 - [x] 지원 현황 (`src/pages/Applications.tsx`)
+- [x] 대시보드 (`src/pages/Dashboard.tsx`)
 - [ ] 나머지 화면
 
 ## 1. 색

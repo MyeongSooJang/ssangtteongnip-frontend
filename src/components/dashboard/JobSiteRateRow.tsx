@@ -14,7 +14,7 @@ export default function JobSiteRateRow({ label, rateName, rate, count, total }: 
 
   return (
     <li className="grid grid-cols-[5.5rem_1fr_auto] items-center gap-3 text-sm">
-      <span className="truncate text-slate-700">{label}</span>
+      <span className="truncate text-ink-900">{label}</span>
       <div
         role="meter"
         aria-label={`${label} ${rateName}`}
@@ -27,8 +27,8 @@ export default function JobSiteRateRow({ label, rateName, rate, count, total }: 
         <div className="h-full rounded-full bg-brand-500" style={{ width: `${percent}%` }} />
       </div>
       <span className="flex items-baseline tabular-nums">
-        <span className="w-11 text-right font-semibold text-slate-800">{formatPassRate(rate)}</span>
-        <span className="ml-2 w-16 text-xs text-slate-400">
+        <span className="w-11 text-right font-medium text-ink-900">{formatPassRate(rate)}</span>
+        <span className="w-14 text-right text-xs text-ink-600">
           {count}/{total}건
         </span>
       </span>

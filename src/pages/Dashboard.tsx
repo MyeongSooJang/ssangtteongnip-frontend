@@ -2,7 +2,8 @@ import { useApplications, useJobSiteStats } from '@/hooks/useApplications'
 import { useSchedules } from '@/hooks/useSchedules'
 import { usePlans } from '@/hooks/usePlans'
 import { toDateKey } from '@/lib/studyLog'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Card } from '@/components/ui/card'
+import DashboardCard from '@/components/dashboard/DashboardCard'
 import RecentApplications from '@/components/dashboard/RecentApplications'
 import DocumentPassRate from '@/components/dashboard/DocumentPassRate'
 import JobSiteViewRate from '@/components/dashboard/JobSiteViewRate'
@@ -28,109 +29,85 @@ export default function Dashboard() {
   const upcoming = upcomingInterviews(schedules, now, UPCOMING_DAYS)
   const recent = recentApplications(applications, now, RECENT_DAYS)
 
+  const summary = [
+    { label: '전체 지원', count: applications.length },
+    { label: '진행 중', count: inProgress },
+    { label: '최종합격', count: accepted },
+    { label: '불합격', count: rejected },
+  ]
+
   if (appsLoading || schedulesLoading) {
-    return <div className="text-slate-500 p-8">불러오는 중...</div>
+    return <div className="text-sm text-ink-600">불러오는 중...</div>
   }
 
   if (appsError || schedulesError) {
-    return <div className="text-red-500 p-4">데이터를 불러오지 못했습니다.</div>
+    return <div className="text-sm text-danger">데이터를 불러오지 못했습니다.</div>
   }
 
   return (
-    <div className="space-y-8 p-8">
-      <h1 className="text-2xl font-bold text-slate-800">대시보드</h1>
+    <div className="space-y-6">
+      <h1 className="text-2xl font-bold text-ink-900">대시보드</h1>
 
+      {/* 위에서부터 오늘 할 일, 지원 요약, 지난 결과 순서로 둔다. */}
       <DailyRecordCard />
 
-      {/* 요약 통계 카드 */}
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-        <Card className="border-slate-200 shadow-sm">
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-slate-500">전체 지원</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p className="text-3xl font-bold text-slate-800">{applications.length}</p>
-          </CardContent>
-        </Card>
+      <div className="grid gap-6 lg:grid-cols-2">
+        {/* 이 조회만 실패해도 대시보드 나머지는 보여준다. */}
+        {plansError ? (
+          <LoadErrorCard>오늘 계획을 불러오지 못했습니다.</LoadErrorCard>
+        ) : (
+          todayPlans && <TodayPlanCard plans={todayPlans} />
+        )}
 
-        <Card className="border-brand-100 shadow-sm bg-brand-50/60">
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-slate-500">진행 중</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p className="text-3xl font-bold text-brand-600">{inProgress}건</p>
-          </CardContent>
-        </Card>
-
-        <Card className="border-success-soft shadow-sm bg-success-soft/60">
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-slate-500">최종합격</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p className="text-3xl font-bold text-success">{accepted}</p>
-          </CardContent>
-        </Card>
-
-        <Card className="border-rose-100 shadow-sm bg-rose-50/40">
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-slate-500">불합격</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p className="text-3xl font-bold text-rose-500">{rejected}</p>
-          </CardContent>
-        </Card>
-      </div>
-
-      {/* 오늘 계획. 이 조회만 실패해도 대시보드 나머지는 보여준다. */}
-      {plansError ? (
-        <Card className="border-slate-200 shadow-sm">
-          <CardContent className="py-6 text-sm text-slate-400">오늘 계획을 불러오지 못했습니다.</CardContent>
-        </Card>
-      ) : (
-        todayPlans && <TodayPlanCard plans={todayPlans} />
-      )}
-
-      {/* 서류 합격률. 이 통계만 실패해도 대시보드 나머지는 보여준다. */}
-      {statsError ? (
-        <Card className="border-slate-200 shadow-sm">
-          <CardContent className="py-6 text-sm text-slate-400">
-            서류 합격률을 불러오지 못했습니다.
-          </CardContent>
-        </Card>
-      ) : (
-        jobSiteStats && <DocumentPassRate stats={jobSiteStats} />
-      )}
-
-      <JobSiteViewRate applications={applications} />
-
-      {/* 다가오는 일정 */}
-      <Card className="border-slate-200 shadow-sm">
-        <CardHeader>
-          <CardTitle className="text-base font-semibold text-slate-700">다가오는 일정</CardTitle>
-        </CardHeader>
-        <CardContent>
+        <DashboardCard title="다가오는 일정">
           {upcoming.length === 0 ? (
-            <p className="text-slate-400 text-sm py-2">10일 이내 예정된 면접이 없습니다.</p>
+            <p className="text-sm text-ink-600">{UPCOMING_DAYS}일 이내 예정된 면접이 없습니다.</p>
           ) : (
-            <ul className="divide-y divide-slate-100">
+            <ul className="divide-y divide-line">
               {upcoming.map(s => (
-                <li key={s.id} className="flex items-center justify-between py-2 text-sm">
-                  <span className="font-medium text-slate-700">
-                    {s.title}
-                    <span className="text-slate-400 font-normal ml-2">— {s.application.company.name}</span>
-                  </span>
-                  <span className="text-slate-500 tabular-nums">
+                <li key={s.id} className="flex items-center justify-between gap-3 py-3 text-sm first:pt-0 last:pb-0">
+                  <div className="min-w-0 break-keep">
+                    <p className="font-medium text-ink-900">{s.application.company.name}</p>
+                    <p className="text-ink-600">{s.title}</p>
+                  </div>
+                  <span className="whitespace-nowrap tabular-nums text-ink-600">
                     {new Date(s.scheduledAt).toLocaleDateString('ko-KR')}
                   </span>
                 </li>
               ))}
             </ul>
           )}
-        </CardContent>
+        </DashboardCard>
+      </div>
+
+      <Card className="rounded-xl border-line p-6 shadow-none">
+        <dl className="grid grid-cols-2 gap-6 text-center sm:grid-cols-4">
+          {summary.map(({ label, count }) => (
+            <div key={label}>
+              <dt className="text-sm text-ink-600">{label}</dt>
+              <dd className="mt-1 text-2xl font-bold tabular-nums text-ink-900">{count}</dd>
+            </div>
+          ))}
+        </dl>
       </Card>
 
-      {/* 최근 지원 현황 */}
-      <RecentApplications applications={recent} days={RECENT_DAYS} />
+      <div className="grid gap-6 lg:grid-cols-2">
+        <RecentApplications applications={recent} days={RECENT_DAYS} />
+
+        <div className="space-y-6">
+          {/* 이 통계만 실패해도 대시보드 나머지는 보여준다. */}
+          {statsError ? (
+            <LoadErrorCard>서류 합격률을 불러오지 못했습니다.</LoadErrorCard>
+          ) : (
+            jobSiteStats && <DocumentPassRate stats={jobSiteStats} />
+          )}
+          <JobSiteViewRate applications={applications} />
+        </div>
+      </div>
     </div>
   )
+}
+
+function LoadErrorCard({ children }: { children: string }) {
+  return <Card className="rounded-xl border-line p-6 text-sm text-danger shadow-none">{children}</Card>
 }

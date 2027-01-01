@@ -42,6 +42,9 @@ const wrapper = ({ children }: { children: React.ReactNode }) => (
   <QueryClientProvider client={qc}><BrowserRouter>{children}</BrowserRouter></QueryClientProvider>
 )
 
+// 요약에서 이름 바로 다음에 오는 숫자
+const summaryCount = (label: string) => screen.getByText(label, { selector: 'dt' }).nextElementSibling
+
 describe('Dashboard', () => {
   beforeEach(() => {
     plansResult.value = { data: [] }
@@ -52,12 +55,12 @@ describe('Dashboard', () => {
 
   it('전체 지원 건수를 표시한다', () => {
     render(<Dashboard />, { wrapper })
-    expect(screen.getByText('전체 지원').parentElement!.parentElement).toHaveTextContent('2')
+    expect(summaryCount('전체 지원')).toHaveTextContent(/^2$/)
   })
 
   it('최종합격 건수를 표시한다', () => {
     render(<Dashboard />, { wrapper })
-    expect(screen.getAllByText('최종합격')[0].parentElement!.parentElement).toHaveTextContent('1')
+    expect(summaryCount('최종합격')).toHaveTextContent(/^1$/)
   })
 
   describe('최근 지원 현황', () => {
@@ -71,7 +74,7 @@ describe('Dashboard', () => {
 
       render(<Dashboard />, { wrapper })
 
-      const recent = screen.getByText('최근 지원 현황').closest('div[class*="rounded-lg"]') as HTMLElement
+      const recent = screen.getByText('최근 지원 현황').closest('div[class*="rounded-xl"]') as HTMLElement
       expect(within(recent).getByText('네이버')).toBeInTheDocument()
       expect(within(recent).queryByText('카카오')).not.toBeInTheDocument()
     })
@@ -118,7 +121,7 @@ describe('Dashboard', () => {
       render(<Dashboard />, { wrapper })
 
       expect(screen.getByText('오늘 계획을 불러오지 못했습니다.')).toBeInTheDocument()
-      expect(screen.getByText('전체 지원').parentElement!.parentElement).toHaveTextContent('2')
+      expect(summaryCount('전체 지원')).toHaveTextContent(/^2$/)
     })
   })
 
@@ -155,7 +158,7 @@ describe('Dashboard', () => {
       render(<Dashboard />, { wrapper })
 
       expect(screen.getByText('서류 합격률을 불러오지 못했습니다.')).toBeInTheDocument()
-      expect(screen.getByText('전체 지원').parentElement!.parentElement).toHaveTextContent('2')
+      expect(summaryCount('전체 지원')).toHaveTextContent(/^2$/)
     })
   })
 })
