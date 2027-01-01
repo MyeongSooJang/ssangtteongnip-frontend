@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { Download, Eye, FileText, Trash2, UploadCloud } from 'lucide-react'
+import { UploadCloud } from 'lucide-react'
 import type { FileType, UserFile } from '@/api/types'
 import { downloadFile } from '@/api/profile'
 import { useDeleteFile, useUploadFile } from '@/hooks/useProfile'
@@ -7,6 +7,7 @@ import { FILE_TYPES, FILE_TYPE_LABELS, getFileErrorMessage, validateFile } from 
 import { formatDateTime, formatFileSize } from '@/lib/profile'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
+import { SectionCard } from '@/components/ui/section-card'
 import FilePreviewDialog from './FilePreviewDialog'
 
 export default function FileListCard({ files }: { files: UserFile[] }) {
@@ -67,18 +68,7 @@ export default function FileListCard({ files }: { files: UserFile[] }) {
   const busy = upload.isPending || remove.isPending
 
   return (
-    <section
-      aria-labelledby="section-files"
-      className="rounded-xl border border-line bg-white p-4 sm:p-6 shadow-[0_1px_2px_rgba(16,24,40,0.05)] animate-fade-up motion-reduce:animate-none"
-    >
-      <header className="mb-5">
-        <h2 id="section-files" className="flex items-center gap-2 text-xl font-semibold text-ink-900">
-          <FileText size={18} className="text-brand-500" aria-hidden />
-          파일
-        </h2>
-        <p className="mt-1 text-sm text-ink-600">PDF 파일만 올릴 수 있고, 한 파일당 최대 5MB입니다. 종류를 고른 뒤 올려 주세요.</p>
-      </header>
-
+    <SectionCard title="파일" description="PDF 파일만 올릴 수 있고, 한 파일당 최대 5MB입니다. 종류를 고른 뒤 올려 주세요.">
       <input
         ref={inputRef}
         type="file"
@@ -96,18 +86,18 @@ export default function FileListCard({ files }: { files: UserFile[] }) {
         onDragLeave={() => setDragging(false)}
         onDrop={handleDrop}
         className={cn(
-          'flex flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed px-6 py-8 text-center transition-colors',
+          'flex flex-col items-center justify-center gap-3 rounded-xl border border-dashed p-6 text-center transition-colors',
           dragging ? 'border-brand-500 bg-brand-50' : 'border-line bg-white',
         )}
       >
-        <UploadCloud size={32} className={dragging ? 'text-brand-500' : 'text-ink-400'} aria-hidden />
+        <UploadCloud size={24} className={dragging ? 'text-brand-500' : 'text-ink-400'} aria-hidden />
         <p className="text-sm text-ink-900">PDF 파일을 여기로 끌어다 놓으세요</p>
         <div className="flex flex-wrap items-center justify-center gap-2">
           <select
             aria-label="파일 종류"
             value={type}
             onChange={e => setType(e.target.value as FileType | '')}
-            className="h-8 rounded-lg border border-line bg-white px-2 text-sm text-ink-900"
+            className="h-9 rounded-md border border-line bg-white px-2 text-sm text-ink-900"
           >
             <option value="">종류 선택</option>
             {FILE_TYPES.map(value => (
@@ -123,34 +113,29 @@ export default function FileListCard({ files }: { files: UserFile[] }) {
       {errorMessage && <p role="alert" className="mt-3 text-sm text-danger">{errorMessage}</p>}
 
       {files.length === 0 ? (
-        <p className="mt-5 text-center text-sm text-ink-400">등록된 파일이 없습니다.</p>
+        <p className="mt-6 text-sm text-ink-600">등록된 파일이 없습니다.</p>
       ) : (
-        <ul className="mt-5 space-y-3">
+        <ul className="mt-6 divide-y divide-line">
           {files.map(file => (
-            <li key={file.id} className="flex flex-col gap-3 rounded-lg border border-line bg-surface p-4 xl:flex-row xl:items-center">
-              <div className="flex min-w-0 flex-1 items-center gap-3">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-600">
-                  <FileText size={22} aria-hidden />
-                </div>
-                <div className="min-w-0">
-                  <p data-testid="file-name" className="break-all text-sm font-semibold text-ink-900">{file.fileName}</p>
-                  <p className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-ink-400">
-                    <span className="rounded-full bg-brand-50 px-2 py-0.5 font-medium text-brand-700">
-                      {FILE_TYPE_LABELS[file.type]}
-                    </span>
-                    <span>{formatFileSize(file.sizeBytes)} · {formatDateTime(file.createdAt)} 업로드</span>
-                  </p>
-                </div>
+            <li key={file.id} className="flex flex-col gap-2 py-4 first:pt-0 last:pb-0 xl:flex-row xl:items-center xl:justify-between">
+              <div className="min-w-0 space-y-1">
+                <p data-testid="file-name" className="break-all text-sm font-medium text-ink-900">{file.fileName}</p>
+                <p className="text-xs text-ink-600">
+                  <span>{FILE_TYPE_LABELS[file.type]}</span>
+                  {' · '}
+                  <span>{formatFileSize(file.sizeBytes)} · {formatDateTime(file.createdAt)} 업로드</span>
+                </p>
               </div>
-              <div className="flex shrink-0 gap-1">
-                <Button type="button" variant="outline" size="sm" onClick={() => setPreviewing(file)} disabled={busy} aria-label={`${file.fileName} 미리보기`}>
-                  <Eye /> 미리보기
+              {/* 좁은 화면에서는 버튼 글자가 파일명과 같은 선에서 시작하도록 버튼 안쪽 여백만큼 당긴다. */}
+              <div className="-ml-3 flex shrink-0 xl:-mr-3 xl:ml-0">
+                <Button type="button" variant="ghost" size="sm" onClick={() => setPreviewing(file)} disabled={busy} aria-label={`${file.fileName} 미리보기`}>
+                  미리보기
                 </Button>
-                <Button type="button" variant="outline" size="sm" onClick={() => handleDownload(file)} disabled={busy} aria-label={`${file.fileName} 내려받기`}>
-                  <Download /> 내려받기
+                <Button type="button" variant="ghost" size="sm" onClick={() => handleDownload(file)} disabled={busy} aria-label={`${file.fileName} 내려받기`}>
+                  내려받기
                 </Button>
-                <Button type="button" variant="outline" size="sm" onClick={() => handleDelete(file)} disabled={busy} aria-label={`${file.fileName} 삭제`} className="text-danger hover:text-danger">
-                  <Trash2 /> 삭제
+                <Button type="button" variant="ghost" size="sm" onClick={() => handleDelete(file)} disabled={busy} aria-label={`${file.fileName} 삭제`} className="text-danger hover:text-danger">
+                  삭제
                 </Button>
               </div>
             </li>
@@ -166,6 +151,6 @@ export default function FileListCard({ files }: { files: UserFile[] }) {
           fileName={previewing.fileName}
         />
       )}
-    </section>
+    </SectionCard>
   )
 }

@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import type { Profile } from '@/api/types'
 import {
-  calcCompleteness, calcPreparationMonths, formatFileSize, getPreparationGrade, initialOf, toProfileRequest,
+  calcCompleteness, calcPreparationMonths, formatFileSize, getPreparationGrade, toProfileRequest,
 } from '@/lib/profile'
 
 const emptyProfile: Profile = {
@@ -101,14 +101,6 @@ describe('formatFileSize', () => {
     expect(formatFileSize(512)).toBe('512B')
     expect(formatFileSize(1536)).toBe('1.5KB')
     expect(formatFileSize(2 * 1024 * 1024)).toBe('2.0MB')
-  })
-})
-
-describe('initialOf', () => {
-  it('이름의 첫 글자를 반환하고 비어 있으면 물음표를 반환한다', () => {
-    expect(initialOf('홍길동')).toBe('홍')
-    expect(initialOf('alice')).toBe('A')
-    expect(initialOf('  ')).toBe('?')
   })
 })
 

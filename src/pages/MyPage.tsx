@@ -1,8 +1,7 @@
 import { useState } from 'react'
-import { AtSign, FileText } from 'lucide-react'
 import { useSearchParams } from 'react-router-dom'
 import { useProfile } from '@/hooks/useProfile'
-import { cn } from '@/lib/utils'
+import { Button } from '@/components/ui/button'
 import ProfileSummaryCard from '@/components/mypage/ProfileSummaryCard'
 import ProfileSection from '@/components/mypage/ProfileSection'
 import NicknameSection from '@/components/mypage/NicknameSection'
@@ -15,9 +14,9 @@ const NICKNAME_TAB = 'nickname'
 const START_DATE_TAB = 'basic'
 
 const TABS = [
-  ...PROFILE_SECTIONS.map(section => ({ id: section.id as string, title: section.title, icon: section.icon })),
-  { id: NICKNAME_TAB, title: '닉네임', icon: AtSign },
-  { id: FILES_TAB, title: '파일', icon: FileText },
+  ...PROFILE_SECTIONS.map(section => ({ id: section.id as string, title: section.title })),
+  { id: NICKNAME_TAB, title: '닉네임' },
+  { id: FILES_TAB, title: '파일' },
 ]
 
 export default function MyPage() {
@@ -28,36 +27,36 @@ export default function MyPage() {
     TABS.some(tab => tab.id === requestedTab) ? (requestedTab as string) : TABS[0].id,
   )
 
-  if (isLoading) return <div className="text-slate-500">불러오는 중...</div>
-  if (isError || !profile) return <div className="text-red-500 p-4">프로필을 불러오지 못했습니다.</div>
+  if (isLoading) return <div className="text-sm text-ink-600">불러오는 중...</div>
+  if (isError || !profile) return <div className="text-sm text-danger">프로필을 불러오지 못했습니다.</div>
 
   const activeSection = PROFILE_SECTIONS.find(section => section.id === activeTab)
 
   return (
-    <div className="space-y-6 font-sans">
+    <div className="space-y-6">
       <ProfileSummaryCard profile={profile} onGoToStartDateInput={() => setActiveTab(START_DATE_TAB)} />
 
-      <div className="grid gap-6 lg:grid-cols-[220px_1fr]">
+      <div className="grid gap-6 lg:grid-cols-[180px_1fr]">
         <nav
           aria-label="마이페이지 메뉴"
-          className="flex gap-1 overflow-x-auto rounded-xl border border-line bg-white p-2 lg:flex-col lg:self-start"
+          className="flex flex-wrap gap-1 lg:flex-col lg:self-start"
         >
-          {TABS.map(({ id, title, icon: Icon }) => (
-            <button
+          {TABS.map(({ id, title }) => (
+            <Button
               key={id}
               type="button"
+              variant="ghost"
+              size="sm"
               onClick={() => setActiveTab(id)}
               aria-current={activeTab === id ? 'page' : undefined}
-              className={cn(
-                'flex shrink-0 items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors',
+              className={
                 activeTab === id
-                  ? 'bg-brand-50 text-brand-700'
-                  : 'text-ink-600 hover:bg-surface hover:text-ink-900',
-              )}
+                  ? 'bg-brand-100 text-brand-700 hover:bg-brand-100 hover:text-brand-700 lg:justify-start'
+                  : 'text-ink-600 lg:justify-start'
+              }
             >
-              <Icon size={16} aria-hidden />
               {title}
-            </button>
+            </Button>
           ))}
         </nav>
 
