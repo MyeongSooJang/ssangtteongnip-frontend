@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { SectionCard } from '@/components/ui/section-card'
 import type { Schedule } from '@/api/types'
 
 const WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토']
@@ -40,29 +41,27 @@ export default function InterviewCalendar({ schedules }: { schedules: Schedule[]
   const move = (delta: number) => setMonth(m => new Date(m.getFullYear(), m.getMonth() + delta, 1))
 
   return (
-    <Card className="border-slate-200 shadow-sm">
-      <CardHeader className="flex flex-row items-center justify-between">
-        <CardTitle className="text-base font-semibold text-slate-700">면접 일정 달력</CardTitle>
-        <div className="flex items-center gap-2">
-          <Button variant="outline" size="sm" aria-label="이전 달" onClick={() => move(-1)}>
-            ◀
+    <SectionCard
+      title="면접 달력"
+      aside={
+        <div className="flex items-center gap-1">
+          <Button variant="ghost" size="sm" className="px-2" aria-label="이전 달" onClick={() => move(-1)}>
+            <ChevronLeft size={16} aria-hidden />
           </Button>
           <span className="w-24 text-center text-sm font-medium tabular-nums">
             {month.getFullYear()}년 {month.getMonth() + 1}월
           </span>
-          <Button variant="outline" size="sm" aria-label="다음 달" onClick={() => move(1)}>
-            ▶
+          <Button variant="ghost" size="sm" className="px-2" aria-label="다음 달" onClick={() => move(1)}>
+            <ChevronRight size={16} aria-hidden />
           </Button>
         </div>
-      </CardHeader>
-      <CardContent>
-        <div className="grid grid-cols-7 border-l border-t border-slate-100 text-xs">
-          {WEEKDAYS.map((w, i) => (
+      }
+    >
+        <div className="grid grid-cols-7 border-l border-t border-line text-xs">
+          {WEEKDAYS.map(w => (
             <div
               key={w}
-              className={`border-b border-r border-slate-100 py-1 text-center font-medium ${
-                i === 0 ? 'text-rose-500' : i === 6 ? 'text-blue-500' : 'text-slate-500'
-              }`}
+              className="border-b border-r border-line py-1 text-center font-medium text-ink-600"
             >
               {w}
             </div>
@@ -70,12 +69,12 @@ export default function InterviewCalendar({ schedules }: { schedules: Schedule[]
           {cells.map((d, i) => {
             const items = d ? byDate.get(dateKey(d)) ?? [] : []
             return (
-              <div key={i} className="min-h-20 border-b border-r border-slate-100 p-1">
+              <div key={i} className="min-h-20 min-w-0 border-b border-r border-line p-0.5 sm:p-1">
                 {d && (
                   <>
                     <span
                       className={`inline-block rounded-full px-1.5 tabular-nums ${
-                        dateKey(d) === todayKey ? 'bg-brand-500 text-white' : 'text-slate-600'
+                        dateKey(d) === todayKey ? 'bg-brand-500 text-white' : 'text-ink-600'
                       }`}
                     >
                       {d.getDate()}
@@ -85,9 +84,11 @@ export default function InterviewCalendar({ schedules }: { schedules: Schedule[]
                         key={s.id}
                         to={`/applications/${s.application.id}`}
                         title={`${s.title}${s.address ? ` · ${s.address}` : ''}`}
-                        className="mt-1 block truncate rounded bg-brand-50 px-1 py-0.5 text-brand-700 hover:bg-brand-100"
+                        className="mt-1 block truncate rounded bg-brand-50 py-0.5 text-center sm:px-1 sm:text-left text-brand-700 hover:bg-brand-100"
                       >
-                        {timeLabel(s.scheduledAt)} {s.application.company.name}
+                        {timeLabel(s.scheduledAt)}
+                        {/* 좁은 화면은 칸이 작아 시간만 보여준다. 누르면 지원 상세로 간다. */}
+                        <span className="sr-only sm:not-sr-only"> {s.application.company.name}</span>
                       </Link>
                     ))}
                   </>
@@ -96,7 +97,6 @@ export default function InterviewCalendar({ schedules }: { schedules: Schedule[]
             )
           })}
         </div>
-      </CardContent>
-    </Card>
+    </SectionCard>
   )
 }

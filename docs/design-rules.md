@@ -10,6 +10,7 @@
 - [x] 지원 현황 (`src/pages/Applications.tsx`)
 - [x] 대시보드 (`src/pages/Dashboard.tsx`)
 - [x] 지원 상세 (`src/pages/ApplicationDetail.tsx`)
+- [x] 일정 (`src/pages/Schedules.tsx`)
 - [ ] 나머지 화면
 
 ## 1. 색

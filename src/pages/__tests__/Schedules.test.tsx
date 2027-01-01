@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { BrowserRouter } from 'react-router-dom'
 import { describe, it, expect, vi } from 'vitest'
@@ -30,8 +30,9 @@ const wrapper = ({ children }: { children: React.ReactNode }) => (
 describe('Schedules', () => {
   it('일정 목록을 렌더링한다', () => {
     render(<Schedules />, { wrapper })
-    expect(screen.getByText('1차 면접')).toBeInTheDocument()
-    expect(screen.getByText('카카오')).toBeInTheDocument()
+    const list = within(screen.getByRole('list', { name: '다가오는 일정' }))
+    expect(list.getByText('1차 면접')).toBeInTheDocument()
+    expect(list.getByText('카카오')).toBeInTheDocument()
   })
 
   it('지난 일정은 목록에 표시하지 않는다', () => {

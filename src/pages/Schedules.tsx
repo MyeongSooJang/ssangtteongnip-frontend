@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { Card, CardContent } from '@/components/ui/card'
+import { SectionCard } from '@/components/ui/section-card'
 import { Badge } from '@/components/ui/badge'
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
 import type { ScheduleType } from '@/api/types'
@@ -19,11 +19,17 @@ const TYPE_LABELS: Record<ScheduleType, string> = {
   OTHER: '기타',
 }
 
-const TYPE_BADGE_VARIANTS: Record<ScheduleType, string> = {
-  INTERVIEW: 'bg-brand-100 text-brand-700 border-brand-100',
-  DOCUMENT_SUBMISSION: 'bg-orange-100 text-orange-700 border-orange-200',
-  TASK: 'bg-purple-100 text-purple-700 border-purple-200',
-  OTHER: 'bg-slate-100 text-slate-700 border-slate-200',
+// 올해 일정은 연도를 빼고 보여준다.
+const scheduledAtLabel = (iso: string) => {
+  const date = new Date(iso)
+  return date.toLocaleString('ko-KR', {
+    year: date.getFullYear() === new Date().getFullYear() ? undefined : 'numeric',
+    month: 'long',
+    day: 'numeric',
+    weekday: 'short',
+    hour: '2-digit',
+    minute: '2-digit',
+  })
 }
 
 export default function Schedules() {
@@ -68,23 +74,23 @@ export default function Schedules() {
     if (!isOpen) setForm({ applicationId: '', title: '', scheduledAt: '', type: '', address: '', note: '' })
   }
 
-  if (isLoading) return <div className="text-slate-500">불러오는 중...</div>
-  if (isError) return <div className="text-red-500 p-4">데이터를 불러오지 못했습니다.</div>
+  if (isLoading) return <div className="text-sm text-ink-600">불러오는 중...</div>
+  if (isError) return <div className="text-sm text-danger">데이터를 불러오지 못했습니다.</div>
 
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-slate-800">일정</h1>
+        <h1 className="text-2xl font-bold text-ink-900">일정</h1>
         <Dialog open={open} onOpenChange={handleDialogChange}>
           <DialogTrigger asChild>
-            <Button>일정 등록</Button>
+            <Button variant="brand">일정 등록</Button>
           </DialogTrigger>
           <DialogContent>
             <DialogHeader>
               <DialogTitle>일정 등록</DialogTitle>
             </DialogHeader>
             <form onSubmit={handleSubmit} className="space-y-4">
-              <div>
+              <div className="space-y-2">
                 <Label>지원 건 *</Label>
                 <Select onValueChange={v => setForm(f => ({ ...f, applicationId: v }))} required>
                   <SelectTrigger>
@@ -99,7 +105,7 @@ export default function Schedules() {
                   </SelectContent>
                 </Select>
               </div>
-              <div>
+              <div className="space-y-2">
                 <Label htmlFor="title">제목 *</Label>
                 <Input
                   id="title"
@@ -108,7 +114,7 @@ export default function Schedules() {
                   required
                 />
               </div>
-              <div>
+              <div className="space-y-2">
                 <Label htmlFor="scheduledAt">일시 *</Label>
                 <Input
                   id="scheduledAt"
@@ -118,7 +124,7 @@ export default function Schedules() {
                   required
                 />
               </div>
-              <div>
+              <div className="space-y-2">
                 <Label>유형 *</Label>
                 <Select onValueChange={v => setForm(f => ({ ...f, type: v as ScheduleType }))} required>
                   <SelectTrigger>
@@ -133,7 +139,7 @@ export default function Schedules() {
                   </SelectContent>
                 </Select>
               </div>
-              <div>
+              <div className="space-y-2">
                 <Label htmlFor="address">장소 *</Label>
                 <Input
                   id="address"
@@ -142,7 +148,7 @@ export default function Schedules() {
                   required
                 />
               </div>
-              <Button type="submit" disabled={isPending || !form.applicationId || !form.type} className="w-full">
+              <Button type="submit" variant="brand" disabled={isPending || !form.applicationId || !form.type} className="w-full">
                 {isPending ? '등록 중...' : '등록'}
               </Button>
             </form>
@@ -150,45 +156,41 @@ export default function Schedules() {
         </Dialog>
       </div>
 
-      <InterviewCalendar schedules={schedules} />
-
-      <div className="space-y-3">
+      <SectionCard title="다가오는 일정">
         {sorted.length === 0 ? (
-          <p className="text-slate-400 text-sm">예정된 일정이 없습니다.</p>
+          <p className="text-sm text-ink-600">예정된 일정이 없습니다.</p>
         ) : (
-          sorted.map(s => (
-            <Card key={s.id} className="hover:shadow-md transition-shadow">
-              <CardContent className="pt-4 flex items-start justify-between gap-4">
-                <div className="space-y-1">
-                  <p className="font-semibold text-slate-800">{s.title}</p>
-                  <p className="text-sm text-slate-500">
-                    <span>{s.application.company.name}</span>
-                    <span className="mx-1">—</span>
-                    <span>{s.application.position}</span>
+          <ul aria-label="다가오는 일정" className="divide-y divide-line">
+            {sorted.map(s => (
+              <li
+                key={s.id}
+                className="flex flex-col gap-x-6 gap-y-2 py-4 text-sm first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between"
+              >
+                <div className="min-w-0 space-y-1 break-keep">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <p className="font-medium text-ink-900">{s.title}</p>
+                    <Badge
+                      variant="outline"
+                      className={s.type === 'INTERVIEW' ? 'border-brand-100 bg-brand-100 text-brand-700' : 'border-line text-ink-600'}
+                    >
+                      {TYPE_LABELS[s.type]}
+                    </Badge>
+                  </div>
+                  <p className="text-ink-600">
+                    <span>{s.application.company.name}</span> · <span>{s.application.position}</span>
                   </p>
-                  <p className="text-sm font-medium text-slate-600">
-                    {new Date(s.scheduledAt).toLocaleString('ko-KR', {
-                      year: 'numeric',
-                      month: 'long',
-                      day: 'numeric',
-                      weekday: 'short',
-                      hour: '2-digit',
-                      minute: '2-digit',
-                    })}
-                  </p>
-                  {s.address && <p className="text-sm text-slate-500">{s.address}</p>}
                 </div>
-                <Badge
-                  variant="outline"
-                  className={TYPE_BADGE_VARIANTS[s.type]}
-                >
-                  {TYPE_LABELS[s.type]}
-                </Badge>
-              </CardContent>
-            </Card>
-          ))
+                <div className="space-y-1 break-keep sm:shrink-0 sm:text-right">
+                  <p className="font-medium text-ink-900">{scheduledAtLabel(s.scheduledAt)}</p>
+                  {s.address && <p className="text-ink-600">{s.address}</p>}
+                </div>
+              </li>
+            ))}
+          </ul>
         )}
-      </div>
+      </SectionCard>
+
+      <InterviewCalendar schedules={schedules} />
     </div>
   )
 }
