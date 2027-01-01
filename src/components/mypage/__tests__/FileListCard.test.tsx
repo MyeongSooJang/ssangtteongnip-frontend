@@ -112,7 +112,7 @@ describe('FileListCard', () => {
     expect(uploadMutate).toHaveBeenCalledWith({ file, type: 'CERTIFICATE' })
   })
 
-  it('PDF가 아니거나 5MB를 넘는 파일은 요청 없이 안내한다', async () => {
+  it('PDF가 아니거나 10MB를 넘는 파일은 요청 없이 안내한다', async () => {
     const user = userEvent.setup()
     render(<FileListCard files={[]} />)
     await chooseType(user, '기타')
@@ -120,8 +120,8 @@ describe('FileListCard', () => {
     chooseFile(new File(['x'], 'a.docx', { type: 'application/msword' }))
     expect(screen.getByRole('alert')).toHaveTextContent('PDF 파일만 업로드할 수 있습니다.')
 
-    chooseFile(new File([new Uint8Array(5 * 1024 * 1024 + 1)], 'big.pdf', { type: 'application/pdf' }))
-    expect(screen.getByRole('alert')).toHaveTextContent('파일 크기는 5MB 이하여야 합니다.')
+    chooseFile(new File([new Uint8Array(10 * 1024 * 1024 + 1)], 'big.pdf', { type: 'application/pdf' }))
+    expect(screen.getByRole('alert')).toHaveTextContent('파일 크기는 10MB 이하여야 합니다.')
     expect(uploadMutate).not.toHaveBeenCalled()
   })
 

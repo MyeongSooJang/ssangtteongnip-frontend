@@ -1,7 +1,7 @@
 import type { FileType } from '@/api/types'
 import { getErrorCode, getErrorMessage } from '@/lib/errors'
 
-export const MAX_FILE_BYTES = 5 * 1024 * 1024
+export const MAX_FILE_BYTES = 10 * 1024 * 1024
 
 export const FILE_TYPES: readonly FileType[] = ['RESUME', 'PORTFOLIO', 'CERTIFICATE', 'ETC']
 
@@ -17,7 +17,7 @@ export function validateFile(file: File): string | null {
   const looksLikePdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf')
   if (!looksLikePdf) return 'PDF 파일만 업로드할 수 있습니다.'
   if (file.size === 0) return '비어 있는 파일은 업로드할 수 없습니다.'
-  if (file.size > MAX_FILE_BYTES) return '파일 크기는 5MB 이하여야 합니다.'
+  if (file.size > MAX_FILE_BYTES) return '파일 크기는 10MB 이하여야 합니다.'
   return null
 }
 
