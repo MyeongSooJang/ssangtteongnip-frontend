@@ -9,6 +9,7 @@
 
 - [x] 지원 현황 (`src/pages/Applications.tsx`)
 - [x] 대시보드 (`src/pages/Dashboard.tsx`)
+- [x] 게시판 목록, 상세, 글쓰기 (`src/pages/Board.tsx`, `src/pages/BoardDetail.tsx`, `src/pages/BoardWrite.tsx`)
 - [x] 마이페이지 (`src/pages/MyPage.tsx`)
 - [x] 지원 상세 (`src/pages/ApplicationDetail.tsx`)
 - [x] 일정 (`src/pages/Schedules.tsx`)

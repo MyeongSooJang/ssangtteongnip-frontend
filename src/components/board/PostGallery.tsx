@@ -11,7 +11,7 @@ export default function PostGallery({ images, numbers }: { images: PostImage[]; 
       {images.map((image, i) => {
         const src = toDisplayUrl(image.url)
         return (
-          <li key={image.id} className="overflow-hidden rounded-lg border border-line bg-surface">
+          <li key={image.id} className="overflow-hidden rounded-md border border-line bg-surface">
             <a href={src} target="_blank" rel="noopener noreferrer">
               <img src={src} alt={`첨부 이미지 ${numbers?.[i] ?? i + 1}`} loading="lazy" className="max-h-[28rem] w-full object-contain" />
             </a>

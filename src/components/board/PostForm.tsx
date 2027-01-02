@@ -101,15 +101,15 @@ export default function PostForm({
   const message = formError ?? imageError ?? serverError
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5">
-      <div className="space-y-1.5">
+    <form onSubmit={handleSubmit} className="space-y-6 rounded-xl border border-line bg-white p-6">
+      <div className="space-y-2">
         <Label htmlFor="post-title" className="text-ink-900">제목</Label>
         <Input id="post-title" value={title} onChange={e => { setTitle(e.target.value); setFormError(null) }} maxLength={POST_TITLE_MAX} />
       </div>
 
-      <div className="space-y-1.5">
+      <div className="space-y-2">
         <Label htmlFor="post-content" className="text-ink-900">내용</Label>
-        <Textarea ref={contentRef} id="post-content" rows={12} value={content} onFocus={markCaret} onSelect={markCaret} onClick={markCaret} onKeyUp={markCaret}onChange={e => { setContent(e.target.value); setFormError(null) }} />
+        <Textarea ref={contentRef} id="post-content" rows={12} value={content} onFocus={markCaret} onSelect={markCaret} onClick={markCaret} onKeyUp={markCaret} onChange={e => { setContent(e.target.value); setFormError(null) }} />
         <p className="text-right text-xs text-ink-600">{content.length} / {POST_CONTENT_MAX}</p>
       </div>
 
@@ -126,7 +126,7 @@ export default function PostForm({
       {message && <p role="alert" className="text-sm text-danger">{message}</p>}
 
       <div className="flex justify-end gap-2">
-        <Button type="button" variant="outline" onClick={onCancel} disabled={isPending}>취소</Button>
+        <Button type="button" variant="ghost" onClick={onCancel} disabled={isPending}>취소</Button>
         <Button type="submit" variant="brand" disabled={isPending}>{isPending ? `${submitLabel} 중...` : submitLabel}</Button>
       </div>
     </form>
