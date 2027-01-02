@@ -6,6 +6,7 @@ import { beforeAll, beforeEach, describe, it, expect, vi } from 'vitest'
 import ApplicationDetail from '../ApplicationDetail'
 
 const jobSiteMutate = vi.hoisted(() => vi.fn())
+const query = vi.hoisted(() => ({ override: null as null | { data: undefined; isLoading: boolean } }))
 const application = vi.hoisted(() => ({
   current: {
     id: 1, company: { name: '카카오' }, position: '백엔드', status: 'RESUME_SUBMITTED',
@@ -20,7 +21,7 @@ const application = vi.hoisted(() => ({
 }))
 
 vi.mock('@/hooks/useApplications', () => ({
-  useApplication: (id: number) => ({
+  useApplication: (id: number) => query.override ?? ({
     data: id === 2 ? application.second : application.current, isLoading: false,
   }),
   useUpdateApplicationStatus: () => ({ mutate: vi.fn(), isPending: false }),
@@ -52,12 +53,29 @@ beforeAll(() => {
 })
 
 beforeEach(() => {
+  query.override = null
   jobSiteMutate.mockClear()
   application.current.jobSite = null
   application.current.deadline = null
 })
 
 describe('ApplicationDetail', () => {
+  it('불러오는 동안 불러오는 중이라고 알린다', () => {
+    query.override = { data: undefined, isLoading: true }
+    render(<ApplicationDetail />, { wrapper })
+
+    expect(screen.getByText('불러오는 중...')).toBeInTheDocument()
+  })
+
+  it('불러오지 못하면 불러오는 중 대신 실패를 알리고 목록으로 돌아갈 수 있다', () => {
+    query.override = { data: undefined, isLoading: false }
+    render(<ApplicationDetail />, { wrapper })
+
+    expect(screen.queryByText('불러오는 중...')).not.toBeInTheDocument()
+    expect(screen.getByRole('alert')).toHaveTextContent('지원 내역을 불러오지 못했습니다.')
+    expect(screen.getByRole('link', { name: '지원 현황으로' })).toHaveAttribute('href', '/applications')
+  })
+
   it('회사명과 직무를 렌더링한다', () => {
     render(<ApplicationDetail />, { wrapper })
     expect(screen.getByText('카카오')).toBeInTheDocument()
