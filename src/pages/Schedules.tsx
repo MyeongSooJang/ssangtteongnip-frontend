@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { useSchedules, useCreateSchedule } from '@/hooks/useSchedules'
 import { useApplications } from '@/hooks/useApplications'
 import { upcomingSchedules } from '@/lib/schedule'
@@ -175,9 +176,9 @@ export default function Schedules() {
                       {TYPE_LABELS[s.type]}
                     </Badge>
                   </div>
-                  <p className="text-ink-600">
+                  <Link to={`/applications/${s.application.id}`} className="block w-fit text-ink-600 hover:underline">
                     <span>{s.application.company.name}</span> · <span>{s.application.position}</span>
-                  </p>
+                  </Link>
                 </div>
                 <div className="space-y-1 break-keep sm:shrink-0 sm:text-right">
                   <p className="font-medium text-ink-900">{scheduledAtLabel(s.scheduledAt)}</p>
