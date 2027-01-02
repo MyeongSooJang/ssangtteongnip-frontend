@@ -167,7 +167,7 @@ export default function StudyTimeChart({ today, days }: StudyTimeChartProps) {
               </div>
               <ol aria-hidden className="mt-2 flex gap-2 text-xs text-ink-600">
                 {buckets.map((bucket, index) => (
-                  <li key={index} className="flex-1 text-center tabular-nums">
+                  <li key={index} className="flex min-w-0 flex-1 justify-center whitespace-nowrap tabular-nums">
                     {(buckets.length - 1 - index) % 2 === 0 ? bucket.label : ''}
                   </li>
                 ))}
