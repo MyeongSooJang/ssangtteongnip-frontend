@@ -61,7 +61,7 @@ export default function Signup() {
     <AuthLayout
       title="회원가입"
       description="가입하고 이력서와 인적 사항을 한곳에서 관리하세요."
-      footer={<>이미 계정이 있으신가요? <Link to="/login" className="font-semibold text-brand-600 hover:underline">로그인</Link></>}
+      footer={<>이미 계정이 있으신가요? <Link to="/login" className="font-medium text-brand-700 hover:underline">로그인</Link></>}
     >
       <form onSubmit={handleSubmit} className="space-y-4">
         <EmailVerificationField
@@ -73,7 +73,7 @@ export default function Signup() {
         />
         {emailVerified && (
           <>
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <Label htmlFor="name" className="text-ink-900">이름</Label>
               <Input
                 id="name"
@@ -83,7 +83,7 @@ export default function Signup() {
                 required
               />
             </div>
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <Label htmlFor="nickname" className="text-ink-900">닉네임</Label>
               <Input
                 id="nickname"
@@ -95,7 +95,7 @@ export default function Signup() {
               />
               <p className="text-xs text-ink-600">게시판에서 이름 대신 보이는 이름입니다.</p>
             </div>
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <Label htmlFor="password" className="text-ink-900">비밀번호</Label>
               <Input
                 id="password"
@@ -107,7 +107,7 @@ export default function Signup() {
                 required
               />
             </div>
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <Label htmlFor="passwordConfirm" className="text-ink-900">비밀번호 확인</Label>
               <Input
                 id="passwordConfirm"

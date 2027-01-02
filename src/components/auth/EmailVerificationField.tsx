@@ -68,13 +68,13 @@ export default function EmailVerificationField({ email, verified, onEmailChange,
 
   if (verified) {
     return (
-      <div className="space-y-1.5">
+      <div className="space-y-2">
         <Label htmlFor="email" className="text-ink-900">이메일</Label>
         <div className="flex gap-2">
           <Input id="email" type="email" value={email} readOnly />
           <Button type="button" variant="outline" onClick={handleReset} className="shrink-0">변경</Button>
         </div>
-        <p className="text-sm text-brand-600">이메일 인증이 완료되었습니다.</p>
+        <p className="text-xs text-ink-600">이메일 인증이 완료되었습니다.</p>
       </div>
     )
   }
@@ -90,7 +90,7 @@ export default function EmailVerificationField({ email, verified, onEmailChange,
     : !sent ? '인증 코드 받기' : secondsLeft > 0 ? `재발송 (${secondsLeft}초)` : '재발송'
 
   return (
-    <div className="space-y-1.5">
+    <div className="space-y-2">
       <Label htmlFor="email" className="text-ink-900">이메일</Label>
       <div className="flex gap-2">
         <Input
@@ -112,7 +112,7 @@ export default function EmailVerificationField({ email, verified, onEmailChange,
         </Button>
       </div>
       {sent && (
-        <div className="flex gap-2 pt-1">
+        <div className="flex gap-2">
           <Label htmlFor="verification-code" className="sr-only">인증 코드</Label>
           <Input
             id="verification-code"
@@ -125,7 +125,7 @@ export default function EmailVerificationField({ email, verified, onEmailChange,
           />
           <Button
             type="button"
-            variant="brand"
+            variant="outline"
             onClick={handleConfirm}
             disabled={code.length !== CODE_LENGTH || confirm.isPending}
             className="shrink-0"
