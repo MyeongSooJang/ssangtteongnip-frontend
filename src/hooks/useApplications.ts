@@ -1,7 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import {
   getApplications, getApplication, getJobSiteStats,
-  createApplication, updateApplicationStatus, updateApplicationJobSite,
+  createApplication, deleteApplication, updateApplicationStatus, updateApplicationJobSite,
   updateApplicationDeadline, updateApplicationResumeView,
   passApplicationDocument, cancelApplicationDocumentPass,
 } from '@/api/applications'
@@ -22,6 +22,22 @@ export const useCreateApplication = () => {
   return useMutation({
     mutationFn: (data: CreateApplicationRequest) => createApplication(data),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['applications'] }),
+  })
+}
+
+export const useDeleteApplication = () => {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: (id: number) => deleteApplication(id),
+    onSuccess: (_result, id) => {
+      // 없어진 지원을 다시 조회하지 않도록 목록을 갱신하기 전에 상세를 먼저 지운다.
+      queryClient.removeQueries({ queryKey: ['applications', id] })
+      queryClient.invalidateQueries({ queryKey: ['applications'] })
+      // 백엔드가 일정과 후기도 함께 지우므로 일정, 면접 메모, 회사 후기도 갱신한다.
+      queryClient.invalidateQueries({ queryKey: ['schedules'] })
+      queryClient.invalidateQueries({ queryKey: ['reviews'] })
+      queryClient.invalidateQueries({ queryKey: ['companies'] })
+    },
   })
 }
 

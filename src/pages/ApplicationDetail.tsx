@@ -10,6 +10,7 @@ import InterviewMemo from '@/components/reviews/InterviewMemo'
 import StatusBadge from '@/components/applications/StatusBadge'
 import DetailRow from '@/components/applications/DetailRow'
 import ApplicationPostingSection from '@/components/applications/ApplicationPostingSection'
+import DeleteApplicationButton from '@/components/applications/DeleteApplicationButton'
 import PassScheduleDialog from '@/components/schedules/PassScheduleDialog'
 import { Button } from '@/components/ui/button'
 import { SectionCard } from '@/components/ui/section-card'
@@ -42,9 +43,14 @@ export default function ApplicationDetail() {
   return (
     <div className="space-y-6">
       <div className="space-y-3">
-        <Link to="/applications" className="inline-flex items-center gap-1 text-sm text-ink-600 hover:underline">
-          <ChevronLeft size={16} aria-hidden /> 지원 현황
-        </Link>
+        <div className="flex items-center justify-between gap-3">
+          <Link to="/applications" className="inline-flex items-center gap-1 text-sm text-ink-600 hover:underline">
+            <ChevronLeft size={16} aria-hidden /> 지원 현황
+          </Link>
+          <div className="-mr-3">
+            <DeleteApplicationButton key={application.id} applicationId={application.id} companyName={application.company.name} />
+          </div>
+        </div>
 
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="min-w-0 space-y-1 break-keep">

@@ -3,6 +3,7 @@ import { apiClient } from '@/lib/axios'
 import {
   cancelApplicationDocumentPass,
   createApplication,
+  deleteApplication,
   getJobSiteStats,
   passApplicationDocument,
   updateApplicationDeadline,
@@ -64,6 +65,14 @@ describe('applications API', () => {
 
     expect(apiClient.delete).toHaveBeenCalledWith('/api/applications/7/document-pass')
     expect(result.documentPassed).toBe(false)
+  })
+
+  it('deleteApplication: DELETE /api/applications/{id}를 호출한다', async () => {
+    vi.mocked(apiClient.delete).mockResolvedValue({ data: { success: true, data: null } })
+
+    await deleteApplication(7)
+
+    expect(apiClient.delete).toHaveBeenCalledWith('/api/applications/7')
   })
 
   it('createApplication: 마감일이 있으면 요청 본문에 함께 담는다', async () => {

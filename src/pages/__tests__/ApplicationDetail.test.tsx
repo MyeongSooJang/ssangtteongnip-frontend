@@ -6,6 +6,7 @@ import { beforeAll, beforeEach, describe, it, expect, vi } from 'vitest'
 import ApplicationDetail from '../ApplicationDetail'
 
 const jobSiteMutate = vi.hoisted(() => vi.fn())
+const remove = vi.hoisted(() => ({ mutate: vi.fn(), error: null as Error | null }))
 const query = vi.hoisted(() => ({ override: null as null | { data: undefined; isLoading: boolean } }))
 const application = vi.hoisted(() => ({
   current: {
@@ -24,6 +25,7 @@ vi.mock('@/hooks/useApplications', () => ({
   useApplication: (id: number) => query.override ?? ({
     data: id === 2 ? application.second : application.current, isLoading: false,
   }),
+  useDeleteApplication: () => ({ mutate: remove.mutate, error: remove.error, isPending: false, reset: vi.fn() }),
   useUpdateApplicationStatus: () => ({ mutate: vi.fn(), isPending: false }),
   useUpdateApplicationJobSite: () => ({ mutate: jobSiteMutate, isPending: false }),
   useUpdateApplicationDeadline: () => ({ mutate: vi.fn(), isPending: false }),
@@ -55,6 +57,8 @@ beforeAll(() => {
 beforeEach(() => {
   query.override = null
   jobSiteMutate.mockClear()
+  remove.mutate.mockReset()
+  remove.error = null
   application.current.jobSite = null
   application.current.deadline = null
 })
@@ -136,5 +140,53 @@ describe('ApplicationDetail', () => {
     act(() => goTo('/applications/2'))
 
     expect(screen.getByLabelText('공고 마감일')).toHaveValue('2026-12-25')
+  })
+
+  it('삭제를 누르면 바로 지우지 않고 함께 지워지는 것을 알린다', async () => {
+    render(<ApplicationDetail />, { wrapper })
+
+    await userEvent.click(screen.getByRole('button', { name: '삭제' }))
+
+    expect(screen.getByRole('dialog', { name: '카카오 지원 기록을 삭제할까요?' })).toHaveTextContent('일정과 면접 메모도 함께 삭제')
+    expect(remove.mutate).not.toHaveBeenCalled()
+  })
+
+  it('취소하면 지우지 않고 창을 닫는다', async () => {
+    render(<ApplicationDetail />, { wrapper })
+
+    await userEvent.click(screen.getByRole('button', { name: '삭제' }))
+    await userEvent.click(screen.getByRole('button', { name: '취소' }))
+
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    expect(remove.mutate).not.toHaveBeenCalled()
+  })
+
+  it('삭제하면 이 지원만 지우고 지원 현황으로 이동한다', async () => {
+    remove.mutate.mockImplementation((_id, options) => options.onSuccess())
+    render(
+      <QueryClientProvider client={qc}>
+        <MemoryRouter initialEntries={['/applications/1']}>
+          <Routes>
+            <Route path="/applications/:id" element={<ApplicationDetail />} />
+            <Route path="/applications" element={<p>지원 현황 목록</p>} />
+          </Routes>
+        </MemoryRouter>
+      </QueryClientProvider>,
+    )
+
+    await userEvent.click(screen.getByRole('button', { name: '삭제' }))
+    await userEvent.click(screen.getByRole('button', { name: '삭제하기' }))
+
+    expect(remove.mutate).toHaveBeenCalledWith(1, expect.anything())
+    expect(screen.getByText('지원 현황 목록')).toBeInTheDocument()
+  })
+
+  it('삭제에 실패하면 창을 연 채로 알린다', async () => {
+    remove.error = new Error('Network Error')
+    render(<ApplicationDetail />, { wrapper })
+
+    await userEvent.click(screen.getByRole('button', { name: '삭제' }))
+
+    expect(screen.getByRole('alert')).toHaveTextContent('지원 기록을 삭제하지 못했습니다.')
   })
 })

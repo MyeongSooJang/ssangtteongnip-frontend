@@ -13,6 +13,9 @@ export const getJobSiteStats = () =>
 export const createApplication = (data: CreateApplicationRequest) =>
   apiClient.post<ApiResponse<Application>>('/api/applications', data).then(r => r.data.data)
 
+export const deleteApplication = (id: number) =>
+  apiClient.delete<ApiResponse<void>>(`/api/applications/${id}`).then(() => undefined)
+
 export const updateApplicationJobSite = (id: number, jobSite: JobSite) =>
   apiClient.patch<ApiResponse<Application>>(`/api/applications/${id}/job-site`, { jobSite }).then(r => r.data.data)
 
