@@ -62,10 +62,8 @@ interface StudyLogEditorProps {
 
 const chipClass = (current: boolean) =>
   cn(
-    'inline-flex max-w-[12rem] items-center gap-1 rounded-full border px-3 py-1 text-xs transition-colors duration-150',
-    current
-      ? 'border-brand-100 bg-brand-50 font-semibold text-brand-700'
-      : 'border-line bg-white text-ink-600 hover:bg-surface',
+    'inline-flex max-w-[12rem] items-center gap-1 whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-medium transition-colors duration-150',
+    current ? 'bg-brand-100 text-brand-700' : 'text-ink-600 hover:bg-surface',
   )
 
 export default function StudyLogEditor({ date, log, onCreated }: StudyLogEditorProps) {
@@ -274,7 +272,7 @@ export default function StudyLogEditor({ date, log, onCreated }: StudyLogEditorP
   }
 
   return (
-    <div className="min-h-screen bg-white font-sans">
+    <div className="min-h-screen bg-white">
       <header className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-line bg-white/95 px-4 py-3 md:px-8">
         <button
           type="button"
@@ -284,14 +282,14 @@ export default function StudyLogEditor({ date, log, onCreated }: StudyLogEditorP
           <ArrowLeft size={16} aria-hidden />
           목록으로
         </button>
-        <span className="min-w-0 truncate text-xs text-ink-600 sm:text-sm">{formatDateLabel(date)}</span>
+        <span className="min-w-0 truncate text-xs text-ink-600">{formatDateLabel(date)}</span>
         <div className="flex items-center gap-2">
           <span role="status" className="inline-flex items-center gap-1 text-xs text-ink-600">
             {savedClean && <Check size={12} aria-hidden />}
             {status}
           </span>
           {savedId !== null && (
-            <Button type="button" variant="ghost" size="sm" onClick={handleDelete} disabled={isPending} className="text-danger">
+            <Button type="button" variant="ghost" size="sm" onClick={handleDelete} disabled={isPending} className="text-danger hover:text-danger">
               삭제
             </Button>
           )}
@@ -319,7 +317,7 @@ export default function StudyLogEditor({ date, log, onCreated }: StudyLogEditorP
           <div
             role="region"
             aria-label="임시 저장된 글"
-            className="mb-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 rounded-lg border border-brand-100 bg-brand-50 px-3 py-2 text-sm text-ink-900"
+            className="mb-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 rounded-md bg-surface p-4 text-sm text-ink-900"
           >
             <div className="space-y-1">
               <p>저장하지 않은 글이 있어요. {formatSavedAt(pendingRestore.savedAt)}에 임시 저장됐어요.</p>
@@ -328,7 +326,7 @@ export default function StudyLogEditor({ date, log, onCreated }: StudyLogEditorP
               )}
             </div>
             <div className="flex items-center gap-2">
-              <Button type="button" variant="brand" size="sm" onClick={restoreDraft}>이어 쓰기</Button>
+              <Button type="button" variant="outline" size="sm" onClick={restoreDraft}>이어 쓰기</Button>
               <Button type="button" variant="ghost" size="sm" onClick={discardDraft}>버리기</Button>
             </div>
           </div>
@@ -343,7 +341,7 @@ export default function StudyLogEditor({ date, log, onCreated }: StudyLogEditorP
           placeholder="제목을 입력하세요"
           onChange={e => edit({ title: e.target.value })}
           onKeyDown={onTitleKeyDown}
-          className="w-full bg-transparent text-2xl font-bold text-ink-900 placeholder:text-ink-400 focus:outline-none md:text-3xl"
+          className="w-full bg-transparent text-2xl font-bold text-ink-900 placeholder:text-ink-400 focus:outline-none"
         />
 
         <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-line pb-4 text-sm text-ink-600">
@@ -361,7 +359,7 @@ export default function StudyLogEditor({ date, log, onCreated }: StudyLogEditorP
             className="h-9 w-24 rounded-md border border-input bg-background px-3 text-sm text-ink-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           />
           <span>{minutes === null ? '0~1440 사이로 입력해주세요' : formatMinutes(minutes)}</span>
-          <span className={cn('ml-auto text-xs tabular-nums', tooLong ? 'text-danger' : 'text-ink-400')}>
+          <span className={cn('ml-auto text-xs tabular-nums', tooLong ? 'text-danger' : 'text-ink-600')}>
             {draft.content.length.toLocaleString()} / {MAX_CONTENT_LENGTH.toLocaleString()}
           </span>
         </div>
@@ -392,9 +390,9 @@ export default function StudyLogEditor({ date, log, onCreated }: StudyLogEditorP
           className="fixed inset-x-0 bottom-0 flex items-center gap-3 border-t border-line bg-white/95 px-4 py-2 md:px-8"
         >
           <span className="shrink-0 text-xs text-ink-600">이 날의 글</span>
-          <ul className="flex min-w-0 gap-2 overflow-x-auto">
+          <ul className="flex min-w-0 gap-1 overflow-x-auto">
             {siblings.map(item => (
-              <li key={item.id}>
+              <li key={item.id} className="shrink-0">
                 <button
                   type="button"
                   aria-current={item.id === savedId ? 'page' : undefined}
@@ -405,7 +403,7 @@ export default function StudyLogEditor({ date, log, onCreated }: StudyLogEditorP
                 </button>
               </li>
             ))}
-            <li>
+            <li className="shrink-0">
               <button
                 type="button"
                 aria-current={savedId === null ? 'page' : undefined}

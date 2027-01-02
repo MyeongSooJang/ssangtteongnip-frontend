@@ -62,7 +62,7 @@ export default function StudyHeatmap({ today, selectedDate, days, onSelect }: St
         <div className="w-max">
           <div
             aria-hidden
-            className="mb-1 grid h-4 text-[11px] text-ink-600"
+            className="mb-1 grid h-4 text-xs text-ink-600"
             style={{ gridTemplateColumns: `repeat(${weeks.length}, ${CELL_PX}px)`, columnGap: GAP_PX }}
           >
             {monthLabels.map(({ week, label }) => (
@@ -116,7 +116,7 @@ export default function StudyHeatmap({ today, selectedDate, days, onSelect }: St
           </div>
         </div>
       </div>
-      <div aria-hidden className="mt-1 flex items-center justify-end gap-1.5 text-[11px] text-ink-600">
+      <div aria-hidden className="mt-1 flex items-center justify-end gap-1.5 text-xs text-ink-600">
         공부 시간 적게
         {([0, 1, 2, 3, 4] as const).map(level => (
           <span key={level} className={cn('h-3 w-3 rounded-[3px]', LEVEL_CLASS[level])} />

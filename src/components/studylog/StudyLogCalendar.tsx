@@ -2,7 +2,6 @@ import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { buildMonthCells, shiftMonth, toMonthKey } from '@/lib/studyLog'
-import { cardClass } from './cardClass'
 
 const WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토']
 
@@ -27,15 +26,15 @@ export default function StudyLogCalendar({
   return (
     <section
       aria-label="학습 기록 달력"
-      className={cardClass}
+      className="rounded-xl border border-line bg-white p-6"
     >
       <header className="mb-3 flex items-center justify-between">
-        <Button variant="outline" size="sm" aria-label="이전 달" onClick={() => onMonthChange(shiftMonth(month, -1))}>
+        <Button variant="ghost" size="sm" aria-label="이전 달" onClick={() => onMonthChange(shiftMonth(month, -1))}>
           <ChevronLeft size={16} aria-hidden />
         </Button>
         <span className="text-sm font-medium tabular-nums text-ink-900">{year}년 {monthNumber}월</span>
         <Button
-          variant="outline"
+          variant="ghost"
           size="sm"
           aria-label="다음 달"
           disabled={month >= toMonthKey(today)}
@@ -54,7 +53,7 @@ export default function StudyLogCalendar({
             onClick={() => onWeekdayChange(weekday === i ? null : i)}
             className={cn(
               'rounded-md py-1 font-medium transition-colors',
-              weekday === i ? 'bg-brand-50 text-brand-700' : cn('hover:bg-surface', i === 0 ? 'text-danger' : 'text-ink-600'),
+              weekday === i ? 'bg-brand-100 text-brand-700' : 'text-ink-600 hover:bg-surface',
             )}
           >
             {w}
@@ -75,7 +74,7 @@ export default function StudyLogCalendar({
               onClick={() => onSelect(date)}
               className={cn(
                 'relative flex h-10 flex-col items-center justify-center rounded-md text-sm tabular-nums transition-colors',
-                isSelected ? 'bg-brand-500 text-white' : 'text-ink-900 hover:bg-surface',
+                isSelected ? 'bg-brand-100 font-medium text-brand-700' : 'text-ink-900 hover:bg-surface',
                 date === today && !isSelected && 'ring-1 ring-brand-500',
                 isFuture && 'cursor-not-allowed text-ink-400 hover:bg-transparent',
               )}
@@ -84,7 +83,7 @@ export default function StudyLogCalendar({
               {hasLog && (
                 <span
                   aria-hidden
-                  className={cn('absolute bottom-1 h-1 w-1 rounded-full', isSelected ? 'bg-white' : 'bg-brand-500')}
+                  className="absolute bottom-1 h-1 w-1 rounded-full bg-brand-500"
                 />
               )}
             </button>
