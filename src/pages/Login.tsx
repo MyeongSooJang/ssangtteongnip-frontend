@@ -31,10 +31,10 @@ export default function Login() {
     <AuthLayout
       title="로그인"
       description="이메일로 로그인하고 내 정보를 관리하세요."
-      footer={<>아직 계정이 없으신가요? <Link to="/signup" className="font-semibold text-brand-600 hover:underline">회원가입</Link></>}
+      footer={<>아직 계정이 없으신가요? <Link to="/signup" className="font-medium text-brand-700 hover:underline">회원가입</Link></>}
     >
       <form onSubmit={handleSubmit} className="space-y-4">
-        <div className="space-y-1.5">
+        <div className="space-y-2">
           <Label htmlFor="email" className="text-ink-900">이메일</Label>
           <Input
             id="email"
@@ -45,7 +45,7 @@ export default function Login() {
             required
           />
         </div>
-        <div className="space-y-1.5">
+        <div className="space-y-2">
           <Label htmlFor="password" className="text-ink-900">비밀번호</Label>
           <Input
             id="password"
