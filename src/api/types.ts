@@ -97,23 +97,6 @@ export interface JobSiteStat {
   documentPassRate: number
 }
 
-export interface InterviewQuestion {
-  id: number
-  question: string
-  answer: string
-  memo: string
-}
-
-export interface Interview {
-  id: number
-  round: number
-  interviewDate: string
-  location: string
-  note: string
-  score: number | null
-  questions: InterviewQuestion[]
-}
-
 export interface Review extends InterviewDetail {
   id: number
   application: Application
@@ -150,19 +133,6 @@ export interface CreateApplicationRequest {
 
 export interface UpdateStatusRequest {
   status: ApplicationStatus
-}
-
-export interface CreateInterviewRequest {
-  round: number
-  interviewDate: string
-  location?: string
-  note?: string
-}
-
-export interface CreateQuestionRequest {
-  question: string
-  answer?: string
-  memo?: string
 }
 
 export interface WriteReviewRequest extends InterviewDetail {
