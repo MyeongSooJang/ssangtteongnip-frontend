@@ -21,13 +21,21 @@ import type { JobSite } from '@/api/types'
 export default function ApplicationDetail() {
   const { id } = useParams<{ id: string }>()
   const appId = Number(id)
-  const { data: application, isLoading, isError } = useApplication(appId)
+  const { data: application, isLoading } = useApplication(appId)
   const { mutate: updateStatus, isPending: updating } = useUpdateApplicationStatus(appId)
   const { mutate: updateJobSite, isPending: updatingJobSite } = useUpdateApplicationJobSite(appId)
   const [scheduleOpen, setScheduleOpen] = useState(false)
 
-  if (isLoading || !application) return <div className="text-sm text-ink-600">불러오는 중...</div>
-  if (isError) return <div className="text-sm text-danger">데이터를 불러오지 못했습니다.</div>
+  if (isLoading) return <div className="text-sm text-ink-600">불러오는 중...</div>
+  // 이미 보여주던 내용이 있으면 다시 불러오기에 실패해도 화면을 유지한다.
+  if (!application) {
+    return (
+      <div className="space-y-3">
+        <p role="alert" className="text-sm text-danger">지원 내역을 불러오지 못했습니다.</p>
+        <Link to="/applications" className="text-sm font-medium text-brand-700 hover:underline">지원 현황으로</Link>
+      </div>
+    )
+  }
 
   const nextStatuses = NEXT_STATUSES[application.status]
 
