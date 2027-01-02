@@ -47,8 +47,8 @@ interface ThumbnailActions {
 
 function Thumbnail({ src, number, onRemove, onInsert }: ThumbnailActions & { src?: string }) {
   return (
-    <li className="w-24 space-y-1.5">
-      <div className="relative h-24 w-24 overflow-hidden rounded-lg border border-line bg-surface">
+    <li className="w-24 space-y-2">
+      <div className="relative h-24 w-24 overflow-hidden rounded-md border border-line bg-surface">
         {src && <img src={src} alt={`이미지 ${number}`} className="h-full w-full object-cover" />}
         <span aria-hidden className="absolute bottom-1 left-1 rounded bg-ink-900/70 px-1.5 text-xs font-medium tabular-nums text-white">{number}</span>
         <button
@@ -60,7 +60,7 @@ function Thumbnail({ src, number, onRemove, onInsert }: ThumbnailActions & { src
           <X size={14} aria-hidden />
         </button>
       </div>
-      <Button type="button" variant="outline" size="sm" aria-label={`이미지 ${number} 본문에 넣기`} onClick={onInsert} className="h-8 w-full px-0 text-xs">
+      <Button type="button" variant="ghost" size="sm" aria-label={`이미지 ${number} 본문에 넣기`} onClick={onInsert} className="h-8 w-full px-0 text-xs">
         본문에 넣기
       </Button>
     </li>

@@ -11,11 +11,11 @@ export default function PostBody({ content, images }: { content: string; images:
     <div className="space-y-4">
       {parts.map((part, i) => {
         if (part.type === 'text') {
-          return <p key={i} className="whitespace-pre-wrap break-words leading-relaxed text-ink-900">{part.text}</p>
+          return <p key={i} className="whitespace-pre-wrap break-words text-sm leading-relaxed text-ink-900">{part.text}</p>
         }
         const src = toDisplayUrl(images[part.index].url)
         return (
-          <figure key={i} className="overflow-hidden rounded-lg border border-line bg-surface">
+          <figure key={i} className="overflow-hidden rounded-md border border-line bg-surface">
             <a href={src} target="_blank" rel="noopener noreferrer">
               <img src={src} alt={`첨부 이미지 ${part.index + 1}`} loading="lazy" className="max-h-[28rem] w-full object-contain" />
             </a>

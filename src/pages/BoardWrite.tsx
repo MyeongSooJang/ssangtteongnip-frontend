@@ -1,5 +1,5 @@
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { ArrowLeft } from 'lucide-react'
+import { ChevronLeft } from 'lucide-react'
 import { useNickname } from '@/hooks/useNickname'
 import { useCreatePost, usePost, useRewritePost } from '@/hooks/usePosts'
 import { getErrorMessage } from '@/lib/errors'
@@ -9,12 +9,12 @@ import NicknameRequiredNotice from '@/components/board/NicknameRequiredNotice'
 
 function Frame({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="mx-auto max-w-3xl space-y-6 font-sans">
+    <div className="mx-auto max-w-3xl space-y-6">
       <div>
-        <Link to="/board" className="inline-flex items-center gap-1 text-sm text-ink-600 hover:text-ink-900">
-          <ArrowLeft size={14} aria-hidden />게시판
+        <Link to="/board" className="inline-flex items-center gap-1 text-sm text-ink-600 hover:underline">
+          <ChevronLeft size={16} aria-hidden /> 게시판
         </Link>
-        <h1 className="mt-2 text-xl font-bold text-ink-900">{title}</h1>
+        <h1 className="mt-4 text-2xl font-bold text-ink-900">{title}</h1>
       </div>
       {children}
     </div>
@@ -26,8 +26,8 @@ function CreatePost() {
   const { data, isLoading, isError } = useNickname()
   const { mutate, isPending, error } = useCreatePost()
 
-  if (isLoading) return <p className="text-ink-600">불러오는 중...</p>
-  if (isError || !data) return <p role="alert" className="p-4 text-danger">닉네임 정보를 불러오지 못했습니다.</p>
+  if (isLoading) return <p className="text-sm text-ink-600">불러오는 중...</p>
+  if (isError || !data) return <p role="alert" className="text-sm text-danger">닉네임 정보를 불러오지 못했습니다.</p>
 
   return (
     <Frame title="글쓰기">
@@ -56,13 +56,13 @@ function EditPost({ postId }: { postId: number }) {
   const { data: post, isLoading, isError, error: loadError } = usePost(postId)
   const { mutate, isPending, error } = useRewritePost()
 
-  if (isLoading) return <p className="text-ink-600">불러오는 중...</p>
+  if (isLoading) return <p className="text-sm text-ink-600">불러오는 중...</p>
   if (isError || !post) return <PostLoadError error={loadError} />
   if (!post.mine) {
     return (
-      <div className="space-y-3 p-4">
-        <p role="alert" className="text-danger">작성자만 수정할 수 있습니다.</p>
-        <Link to={`/board/${post.id}`} className="text-sm font-semibold text-brand-600 hover:underline">글로 돌아가기</Link>
+      <div className="space-y-3">
+        <p role="alert" className="text-sm text-danger">작성자만 수정할 수 있습니다.</p>
+        <Link to={`/board/${post.id}`} className="text-sm font-medium text-brand-700 hover:underline">글로 돌아가기</Link>
       </div>
     )
   }
