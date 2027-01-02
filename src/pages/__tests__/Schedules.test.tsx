@@ -35,6 +35,11 @@ describe('Schedules', () => {
     expect(list.getByText('카카오')).toBeInTheDocument()
   })
 
+  it('회사와 직무를 누르면 지원 상세로 갈 수 있다', () => {
+    render(<Schedules />, { wrapper })
+    expect(screen.getByRole('link', { name: '카카오 · 백엔드' })).toHaveAttribute('href', '/applications/1')
+  })
+
   it('지난 일정은 목록에 표시하지 않는다', () => {
     render(<Schedules />, { wrapper })
     expect(screen.queryByText('지난 면접')).not.toBeInTheDocument()
