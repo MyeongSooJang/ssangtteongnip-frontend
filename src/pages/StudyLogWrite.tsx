@@ -6,10 +6,10 @@ import StudyLogEditor from '@/components/studylog/StudyLogEditor'
 
 function Notice({ children, role }: { children: React.ReactNode; role?: 'alert' | 'status' }) {
   return (
-    <div className="mx-auto flex min-h-screen max-w-[720px] flex-col items-start justify-center gap-4 px-4 font-sans">
-      <p role={role} className="text-ink-600">{children}</p>
+    <div className="mx-auto flex min-h-screen max-w-[720px] flex-col items-start justify-center gap-4 px-4">
+      <p role={role} className="text-sm text-ink-600">{children}</p>
       {role === 'alert' && (
-        <Link to="/study-logs" className="text-sm font-medium text-brand-600 hover:underline">목록으로</Link>
+        <Link to="/study-logs" className="text-sm font-medium text-brand-700 hover:underline">목록으로</Link>
       )}
     </div>
   )

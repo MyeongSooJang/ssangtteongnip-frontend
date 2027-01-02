@@ -4,13 +4,13 @@ import { useNavigate } from 'react-router-dom'
 import { useHeatmap, useStudyLogFeed, useStudyStats } from '@/hooks/useStudyLogs'
 import { feedWindow, heatmapRange, monthRange, toDateKey, toMonthKey } from '@/lib/studyLog'
 import { studyChartRange } from '@/lib/studyTime'
-import { cardClass } from '@/components/studylog/cardClass'
 import StudyHeatmap from '@/components/studylog/StudyHeatmap'
 import StudyLogCalendar from '@/components/studylog/StudyLogCalendar'
 import StudyLogFeed from '@/components/studylog/StudyLogFeed'
 import StudyStatsBar from '@/components/studylog/StudyStatsBar'
 import StudyTimeChart from '@/components/studylog/StudyTimeChart'
 import { Button } from '@/components/ui/button'
+import { SectionCard } from '@/components/ui/section-card'
 
 // 둘러보기 화면. 글쓰기는 /study-logs/new, /study-logs/:id 의 몰입 화면에서 한다.
 export default function StudyLogs() {
@@ -60,11 +60,11 @@ export default function StudyLogs() {
   }
 
   return (
-    <div className="space-y-6 font-sans">
+    <div className="space-y-6">
       <div className="flex items-center justify-between gap-3">
         <h1 className="text-2xl font-bold text-ink-900">학습 기록</h1>
         <Button type="button" variant="brand" onClick={() => navigate(`/study-logs/new?date=${today}`)}>
-          <Pencil size={16} aria-hidden />
+          <Pencil aria-hidden />
           오늘 기록 쓰기
         </Button>
       </div>
@@ -77,16 +77,13 @@ export default function StudyLogs() {
           <Button type="button" variant="outline" size="sm" onClick={() => void stats.refetch()}>다시 시도</Button>
         </div>
       ) : (
-        <div aria-hidden className="grid grid-cols-2 gap-3 md:grid-cols-4">
-          {[0, 1, 2, 3].map(i => <div key={i} className="h-[122px] animate-pulse rounded-xl bg-surface" />)}
-        </div>
+        <div aria-hidden className="h-[138px] animate-pulse rounded-xl border border-line bg-white" />
       )}
 
-      <section aria-label="학습 잔디" className={cardClass}>
-        <div className="mb-3 flex items-baseline justify-between">
-          <h2 className="text-sm font-semibold text-ink-900">최근 1년 학습 잔디</h2>
-          {yearHeatmap.data && <span className="text-xs tabular-nums text-ink-600">{heatmapDays.length}일 작성</span>}
-        </div>
+      <SectionCard
+        title="최근 1년 학습 잔디"
+        aside={yearHeatmap.data && <span className="text-xs tabular-nums text-ink-600">{heatmapDays.length}일 작성</span>}
+      >
         {yearHeatmap.isError ? (
           <div role="alert" className="flex items-center gap-3 text-sm text-danger">
             잔디를 불러오지 못했습니다.
@@ -97,12 +94,12 @@ export default function StudyLogs() {
         ) : (
           <StudyHeatmap today={today} selectedDate={selectedDate} days={heatmapDays} onSelect={selectDate} />
         )}
-      </section>
+      </SectionCard>
 
       {yearHeatmap.data ? (
         <StudyTimeChart today={today} days={yearHeatmap.data} />
       ) : yearHeatmap.isLoading ? (
-        <div aria-hidden className="h-[280px] animate-pulse rounded-xl bg-surface" />
+        <div aria-hidden className="h-[280px] animate-pulse rounded-xl border border-line bg-white" />
       ) : null}
 
       <div className="grid gap-6 lg:grid-cols-[1fr_320px]">

@@ -1,6 +1,6 @@
 import type { StudyLog } from '@/api/types'
 import { formatDayHeading, formatMinutes, summarize, type StudyDay } from '@/lib/studyLog'
-import { cn } from '@/lib/utils'
+import { Button } from '@/components/ui/button'
 
 interface DayGroupProps {
   day: StudyDay<StudyLog>
@@ -15,11 +15,11 @@ export default function DayGroup({ day, today, selected, onOpen, onWrite }: DayG
   const headingId = `day-heading-${day.date}`
   return (
     <section id={`day-${day.date}`} aria-labelledby={headingId} className="scroll-mt-4 py-4 first:pt-0 last:pb-0">
-      <header className="mb-2 flex items-baseline justify-between gap-3">
-        <h3 id={headingId} className={cn('text-sm font-semibold', selected ? 'text-brand-600' : 'text-ink-900')}>
+      <header className="flex items-baseline justify-between gap-3">
+        <h3 id={headingId} className="text-sm font-medium text-ink-600">
           {formatDayHeading(day.date)}
           {day.date === today && (
-            <span className="ml-2 rounded bg-brand-50 px-1.5 py-0.5 text-[11px] font-medium text-brand-700">오늘</span>
+            <span className="ml-2 rounded-full bg-brand-100 px-2 py-0.5 text-xs font-medium text-brand-700">오늘</span>
           )}
         </h3>
         <span className="text-xs tabular-nums text-ink-600">
@@ -28,16 +28,16 @@ export default function DayGroup({ day, today, selected, onOpen, onWrite }: DayG
       </header>
 
       {day.logs.length > 0 && (
-        <ul className="space-y-2">
+        <ul className="mt-1 divide-y divide-line">
           {day.logs.map(log => (
             <li key={log.id}>
               <button
                 type="button"
                 onClick={() => onOpen(log.id)}
-                className="block w-full rounded-lg border border-line px-3 py-2.5 text-left transition-colors duration-150 hover:bg-surface"
+                className="group block w-full rounded-md py-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <span className="flex items-center justify-between gap-3">
-                  <span className="truncate text-sm font-semibold text-ink-900">{log.title}</span>
+                  <span className="truncate text-sm font-medium text-ink-900 group-hover:underline">{log.title}</span>
                   <span className="shrink-0 text-xs tabular-nums text-ink-600">{formatMinutes(log.studyMinutes)}</span>
                 </span>
                 {/* 한 줄 기록은 제목과 내용이 같아서 같은 문장을 두 번 보여주지 않는다 */}
@@ -51,13 +51,9 @@ export default function DayGroup({ day, today, selected, onOpen, onWrite }: DayG
       )}
 
       {(day.date === today || selected) && (
-        <button
-          type="button"
-          onClick={() => onWrite(day.date)}
-          className="mt-2 w-full rounded-lg border border-dashed border-brand-100 py-2 text-sm font-medium text-brand-600 transition-colors duration-150 hover:bg-brand-50"
-        >
+        <Button type="button" variant="outline" size="sm" className="mt-2" onClick={() => onWrite(day.date)}>
           + 이 날짜에 새 글
-        </button>
+        </Button>
       )}
     </section>
   )

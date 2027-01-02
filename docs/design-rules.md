@@ -15,6 +15,7 @@
 - [x] 회사 목록, 회사 상세 (`src/pages/Companies.tsx`, `src/pages/CompanyDetail.tsx`)
 - [x] 계획 (`src/pages/Plans.tsx`)
 - [x] 내 면접 기록 (`src/pages/Reviews.tsx`)
+- [x] 학습 기록, 글쓰기 (`src/pages/StudyLogs.tsx`, `src/pages/StudyLogWrite.tsx`)
 - [ ] 나머지 화면
 
 ## 1. 색
