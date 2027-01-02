@@ -4,53 +4,48 @@ import { useAuth } from '@/components/auth/AuthProvider'
 import SproutIllustration from '@/components/studylog/SproutIllustration'
 import DifficultyMeter from '@/components/reviews/DifficultyMeter'
 import RatingStars from '@/components/reviews/RatingStars'
+import StatusBadge from '@/components/applications/StatusBadge'
+import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { ATMOSPHERE_LABELS } from '@/lib/review'
-import { STATUS_LABELS } from '@/lib/status'
 import { growthStage, type GrowthStage } from '@/lib/studyLog'
+import type { ApplicationStatus } from '@/api/types'
 
 type Stage = GrowthStage['stage']
 
 // 앱의 새싹은 기록한 날 10일마다 한 단계 자란다. 소개 페이지는 같은 기준의 일수를 그대로 보여준다.
 const STAGE_DAYS = [0, 10, 20, 30, 40, 50] as const
 
-const sectionClass = 'flex min-h-[70vh] flex-col justify-center px-6 py-16 sm:px-10 lg:min-h-[90vh] lg:px-16'
+const sectionClass = 'flex min-h-[70vh] flex-col justify-center px-6 py-16 sm:px-10 lg:min-h-[80vh] lg:px-16'
 // 한국어는 단어 단위로 줄을 바꾸고(break-keep), 제목은 줄 길이를 고르게, 본문은 마지막 줄이 한 단어만 남지 않게 맞춘다.
 const headingClass = 'break-keep text-3xl font-bold tracking-tight text-ink-900 [text-wrap:balance] sm:text-4xl lg:text-5xl'
 const bodyClass = 'mt-4 max-w-md break-keep text-base leading-relaxed text-ink-600 [text-wrap:pretty]'
 
-// 실제 데이터가 아니라 모양을 보여주는 그림에는 모두 이 표시를 붙인다. 흰 카드 안에서는 크림색 바탕으로 구분한다.
-function ExampleTag({ onCard = false }: { onCard?: boolean }) {
+// 실제 데이터가 아니라 모양을 보여주는 그림은 모두 이 카드에 담아 "예시" 표시를 붙인다.
+function ExampleCard({ children }: { children: React.ReactNode }) {
   return (
-    <span className={`inline-block rounded px-2 py-0.5 text-xs font-medium text-ink-600 ${onCard ? 'bg-surface' : 'bg-white'}`}>
-      예시
-    </span>
+    <div className="mt-8 max-w-lg rounded-xl border border-line bg-white p-6">
+      <span className="inline-block rounded-full bg-surface px-2 py-1 text-xs font-medium text-ink-600">예시</span>
+      <div className="mt-4">{children}</div>
+    </div>
   )
 }
 
-// 지원 단계. 서비스가 다루는 상태 이름만 보여준다. 줄이 오른쪽 끝까지 이어져 지원이 흘러가는 모양을 만든다.
+// 지원 단계. 앱과 같은 상태 배지를 선으로 이어 지원이 흘러가는 모양을 만든다.
+const STATUS_STEPS: ApplicationStatus[] = ['RESUME_SUBMITTED', 'INTERVIEW', 'ACCEPTED']
+
 function StatusPath() {
-  const steps = [STATUS_LABELS.RESUME_SUBMITTED, STATUS_LABELS.INTERVIEW, STATUS_LABELS.ACCEPTED]
   return (
-    <div className="mt-8 max-w-xl">
-      <ExampleTag />
-      <div aria-hidden className="mt-3 flex items-center gap-3">
-        {steps.map((label, index) => (
-          <div key={label} className="flex flex-1 items-center gap-3 last:flex-none">
-            <span
-              className={
-                index === 1
-                  ? 'rounded-full bg-brand-500 px-4 py-1.5 text-sm font-medium text-white'
-                  : 'rounded-full bg-brand-50 px-4 py-1.5 text-sm font-medium text-brand-700'
-              }
-            >
-              {label}
-            </span>
-            {index < steps.length - 1 && <span className="h-px flex-1 bg-line" />}
+    <ExampleCard>
+      <div aria-hidden className="flex items-center gap-3">
+        {STATUS_STEPS.map((status, index) => (
+          <div key={status} className="flex flex-1 items-center gap-3 last:flex-none">
+            <StatusBadge status={status} />
+            {index < STATUS_STEPS.length - 1 && <span className="h-px flex-1 bg-line" />}
           </div>
         ))}
       </div>
-    </div>
+    </ExampleCard>
   )
 }
 
@@ -58,9 +53,8 @@ function StatusPath() {
 // 별점, 난이도, 분위기는 앱의 면접 후기 화면에서 쓰는 컴포넌트와 표기를 그대로 쓴다.
 function InterviewExample() {
   return (
-    <div className="mt-8 max-w-lg rounded-xl border border-line bg-white p-6">
-      <ExampleTag onCard />
-      <h3 className="mt-3 text-base font-semibold text-ink-900">면접 메모</h3>
+    <ExampleCard>
+      <h3 className="text-base font-semibold text-ink-900">면접 메모</h3>
       <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2">
         <RatingStars value={4} size={14} />
         <DifficultyMeter value={3} />
@@ -76,7 +70,7 @@ function InterviewExample() {
           <dd className="text-ink-900">개념은 잘 답했는데 프로젝트 경험과 이어서 말하지 못했다.</dd>
         </div>
       </dl>
-    </div>
+    </ExampleCard>
   )
 }
 
@@ -89,23 +83,27 @@ const SCHEDULE_EXAMPLES = [
 
 function ScheduleExample() {
   return (
-    <div className="mt-8 max-w-md">
-      <ExampleTag />
-      <ul className="mt-2 divide-y divide-line rounded-xl border border-line bg-white">
+    <ExampleCard>
+      <ul className="divide-y divide-line">
         {SCHEDULE_EXAMPLES.map(({ type, title }) => (
-          <li key={type} className="flex items-baseline gap-4 px-4 py-3">
-            <span className="w-16 shrink-0 text-sm font-medium text-brand-700">{type}</span>
-            <span className="text-sm text-ink-900">{title}</span>
+          <li key={type} className="flex items-center gap-2 py-3 text-sm first:pt-0 last:pb-0">
+            <span className="font-medium text-ink-900">{title}</span>
+            <Badge
+              variant="outline"
+              className={type === '면접' ? 'border-brand-100 bg-brand-100 text-brand-700' : 'border-line text-ink-600'}
+            >
+              {type}
+            </Badge>
           </li>
         ))}
       </ul>
-    </div>
+    </ExampleCard>
   )
 }
 
-// 잔디 예시. 26주 x 7일 칸을 규칙적인 값으로 칠한 그림이며 실제 기록이 아니다. 좁은 화면에서는 16주만 보여준다.
-const HEAT_WEEKS = 26
-const HEAT_WEEKS_NARROW = 16
+// 잔디 예시. 22주 x 7일 칸을 규칙적인 값으로 칠한 그림이며 실제 기록이 아니다. 좁은 화면에서는 14주만 보여준다.
+const HEAT_WEEKS = 22
+const HEAT_WEEKS_NARROW = 14
 const HEAT_CLASS = ['bg-line', 'bg-heat-1', 'bg-heat-2', 'bg-heat-3', 'bg-heat-4']
 
 function heatLevel(index: number) {
@@ -119,9 +117,8 @@ function heatLevel(index: number) {
 
 function HeatGrid() {
   return (
-    <div className="mt-8">
-      <ExampleTag />
-      <div aria-hidden className="mt-3 grid grid-flow-col grid-rows-7 justify-start gap-1">
+    <ExampleCard>
+      <div aria-hidden className="grid grid-flow-col grid-rows-7 justify-start gap-1">
         {Array.from({ length: HEAT_WEEKS * 7 }, (_, index) => (
           <span
             key={index}
@@ -136,7 +133,7 @@ function HeatGrid() {
         ))}
         <span className="ml-1">많이</span>
       </div>
-    </div>
+    </ExampleCard>
   )
 }
 
@@ -160,7 +157,7 @@ function Actions({ isAuthenticated, from }: ActionsProps) {
       <Button asChild variant="brand" size="lg">
         <Link to="/login" state={from ? { from } : undefined}>로그인</Link>
       </Button>
-      <Link to="/signup" className="text-sm font-semibold text-brand-600 underline-offset-4 hover:underline">
+      <Link to="/signup" className="text-sm font-medium text-brand-700 hover:underline">
         회원가입
       </Link>
     </div>
@@ -222,7 +219,7 @@ export default function Intro() {
               <Link
                 to="/login"
                 state={from ? { from } : undefined}
-                className="text-sm font-semibold text-brand-600 underline-offset-4 hover:underline lg:fixed lg:right-10 lg:top-8"
+                className="text-sm font-medium text-brand-700 hover:underline lg:fixed lg:right-10 lg:top-8"
               >
                 로그인
               </Link>
@@ -270,7 +267,7 @@ export default function Intro() {
         </section>
 
         <section data-stage={4} className={sectionClass}>
-          <h2 className={`${headingClass} lg:text-6xl`}>오늘 공부한 걸 글로 남겨요</h2>
+          <h2 className={headingClass}>오늘 공부한 걸 글로 남겨요</h2>
           <p className={bodyClass}>
             노션처럼 쓰는 에디터에 개념 정리, 비교 표, 면접 예상 질문을 적어요. 글을 쓴 날은 잔디에 칠해지고, 글을 쓴 날수만큼 새싹이 자라요.
           </p>
@@ -278,7 +275,7 @@ export default function Intro() {
         </section>
 
         <section data-stage={5} className={sectionClass}>
-          <h2 className={`${headingClass} lg:text-6xl`}>오늘 한 줄부터.</h2>
+          <h2 className={headingClass}>오늘 한 줄부터.</h2>
           <p className={bodyClass}>첫 기록이 씨앗이에요. 오늘 공부한 것 하나만 적어도 시작할 수 있어요.</p>
           {actions}
         </section>

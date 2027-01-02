@@ -18,7 +18,7 @@
 - [x] 계획 (`src/pages/Plans.tsx`)
 - [x] 내 면접 기록 (`src/pages/Reviews.tsx`)
 - [x] 학습 기록, 글쓰기 (`src/pages/StudyLogs.tsx`, `src/pages/StudyLogWrite.tsx`)
-- [ ] 소개 페이지 (`src/pages/Intro.tsx`)
+- [x] 소개 페이지 (`src/pages/Intro.tsx`)
 
 ## 1. 색
 
