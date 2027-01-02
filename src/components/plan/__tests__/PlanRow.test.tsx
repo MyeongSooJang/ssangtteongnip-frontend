@@ -45,6 +45,24 @@ describe('PlanRow', () => {
     expect(row).toHaveAttribute('aria-expanded', 'false')
   })
 
+  it('펼쳐도 완료 기준을 한 번만 보여준다', async () => {
+    const user = userEvent.setup()
+    renderRow(plan())
+
+    await user.click(screen.getByRole('button', { name: /자료구조 복습/ }))
+
+    expect(screen.getAllByText('문제 5개 풀기')).toHaveLength(1)
+  })
+
+  it('못한 계획을 펼치면 완료 기준을 보여준다', async () => {
+    const user = userEvent.setup()
+    renderRow(plan({ status: 'FAILED' }))
+
+    await user.click(screen.getByRole('button', { name: /자료구조 복습/ }))
+
+    expect(screen.getByText('문제 5개 풀기')).toBeInTheDocument()
+  })
+
   it('상태를 색이 아니라 글자로도 알 수 있다', () => {
     renderRow(plan({ status: 'DONE', actualMinutes: 50 }))
 

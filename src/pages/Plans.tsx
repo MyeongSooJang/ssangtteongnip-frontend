@@ -5,7 +5,6 @@ import { formatDayHeading, formatMinutes, toDateKey } from '@/lib/studyLog'
 import { planDateOptions, summarizePlans } from '@/lib/plan'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
-import { cardClass } from '@/components/studylog/cardClass'
 import PlanForm from '@/components/plan/PlanForm'
 import PlanPeriodView from '@/components/plan/PlanPeriodView'
 import PlanRow from '@/components/plan/PlanRow'
@@ -32,35 +31,33 @@ export default function Plans() {
   ]
 
   return (
-    <div className="space-y-6 font-sans">
+    <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold text-ink-900">계획</h1>
           <p className="mt-1 text-sm text-ink-600">{formatDayHeading(selected)}</p>
         </div>
-        <div role="group" aria-label="계획 날짜" className="flex rounded-md bg-white p-0.5 ring-1 ring-line">
+        <div role="group" aria-label="계획 날짜" className="flex gap-1">
           {tabs.map(tab => (
-            <button
+            <Button
               key={tab.date}
               type="button"
+              variant="ghost"
+              size="sm"
               aria-pressed={selected === tab.date}
               onClick={() => { setDayIndex(tab.date === todayKey ? 0 : 1); setAdding(false) }}
-              className={cn(
-                'rounded px-4 py-2 text-sm transition-colors duration-150',
-                selected === tab.date ? 'bg-brand-500 font-medium text-white' : 'text-ink-600 hover:text-ink-900',
-              )}
+              className={selected === tab.date ? 'bg-brand-100 text-brand-700 hover:bg-brand-100 hover:text-brand-700' : 'text-ink-600'}
             >
-              {tab.label}
-              <span className="ml-1.5 text-xs tabular-nums opacity-80">{all.filter(plan => plan.planDate === tab.date).length}</span>
-            </button>
+              {tab.label} {all.filter(plan => plan.planDate === tab.date).length}
+            </Button>
           ))}
         </div>
       </div>
 
-      <section aria-label={`${selected === todayKey ? '오늘' : '내일'} 계획`} className={cn(cardClass, 'sm:p-5')}>
+      <section aria-label={`${selected === todayKey ? '오늘' : '내일'} 계획`} className="rounded-xl border border-line bg-white p-6">
         {isLoading ? (
           <div role="status" aria-label="계획 불러오는 중" className="space-y-3">
-            {[0, 1].map(i => <div key={i} className="h-12 animate-pulse rounded-lg bg-surface" />)}
+            {[0, 1].map(i => <div key={i} className="h-12 animate-pulse rounded-md bg-surface" />)}
           </div>
         ) : isError ? (
           <div role="alert" className="flex items-center justify-between gap-3 text-sm text-danger">
@@ -83,7 +80,7 @@ export default function Plans() {
             )}
 
             {showForm ? (
-              <div className={cn(dayPlans.length > 0 && 'mt-4 border-t border-line pt-4')}>
+              <div className={cn(dayPlans.length > 0 && 'mt-4 border-t border-line pt-6')}>
                 {dayPlans.length === 0 && (
                   <p className="mb-3 text-sm text-ink-600">
                     {selected === todayKey ? '오늘 끝낼 일을 적어 보세요.' : '내일 할 일을 미리 적어 두세요.'}
@@ -98,14 +95,10 @@ export default function Plans() {
                 />
               </div>
             ) : (
-              <button
-                type="button"
-                onClick={() => setAdding(true)}
-                className="mt-4 flex w-full items-center justify-center gap-1.5 rounded-lg border border-dashed border-brand-100 py-2 text-sm font-medium text-brand-600 transition-colors duration-150 hover:bg-brand-50"
-              >
-                <Plus size={15} aria-hidden />
+              <Button type="button" variant="brand" onClick={() => setAdding(true)} className="mt-6">
+                <Plus aria-hidden />
                 계획 추가
-              </button>
+              </Button>
             )}
           </>
         )}
